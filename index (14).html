@@ -1,0 +1,3396 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QC Operate Simulater</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-soft: #eef2ff;
+      --brand-ink: #ffffff;
+      --line-green: #06c755;
+      --line-green-hover: #05b34c;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 42%, #f8fafc 100%);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 10px 84px;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 20px 20px 88px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px 26px;
+      }
+    }
+
+    /* Typography */
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-sample {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-brand {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: #c7d2fe;
+    }
+
+    .badge-teal {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Forms */
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .input, .select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Start Screen */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .setup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rules-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .rule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Game HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hud-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-value.streak {
+      color: #d97706;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Pump Dial Simulator Game */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .sim-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    .dial-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dial-wrapper {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (min-width: 640px) {
+      .dial-wrapper {
+        width: 210px;
+        height: 210px;
+      }
+    }
+
+    .dial-svg {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.12));
+    }
+
+    .dial-svg:active {
+      cursor: grabbing;
+    }
+
+    .dial-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dial-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .readout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .readout-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cobb-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cobb-gauge-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .cobb-scale {
+      position: relative;
+      height: 16px;
+      background: linear-gradient(90deg, #fecdd3 0%, #fde68a 25%, #a7f3d0 45%, #a7f3d0 65%, #fde68a 80%, #fecdd3 100%);
+      border-radius: 999px;
+      margin: 14px 0 8px;
+      border: 1px solid var(--border);
+    }
+
+    .cobb-marker {
+      position: absolute;
+      top: -5px;
+      width: 6px;
+      height: 26px;
+      background: var(--ink);
+      border-radius: 3px;
+      transform: translateX(-50%);
+      transition: left 0.25s ease;
+    }
+
+    .cobb-target-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed var(--success);
+      border-right: 2px dashed var(--success);
+      pointer-events: none;
+    }
+
+    .cobb-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .convention-box {
+      background: var(--brand-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #9f1239;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .game-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Results Screen */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .result-score-big {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.1;
+      margin: 12px 0 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .review-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .review-ans {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* MD / CD Drawing Panel */
+    .mdcd-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .mdcd-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+    }
+
+    .paper-stage-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mdcd-svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .mdcd-info-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 0.9rem;
+    }
+
+    .mdcd-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Stock & Conveyer Inspection Stage */
+    .stock-form-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stock-roll-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stock-roll-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stock-fields-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .stock-field-mini label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .stock-field-mini .input,
+    .stock-field-mini .select {
+      padding: 7px 9px;
+      font-size: 0.88rem;
+    }
+
+    .flag-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--warning);
+      cursor: pointer;
+    }
+
+    /* Login & Analytics */
+    .login-card {
+      max-width: 520px;
+      margin: 16px auto;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inline-error {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .analytics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .analytics-table th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .analytics-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .analytics-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .analytics-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .skill-pill.good {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .skill-pill.mid {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .skill-pill.low {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+    }
+
+    /* Ranking / Leaderboard */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .podium-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .podium-card.rank-1 {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .podium-medal {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .podium-score {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .rank-row-me td {
+      background: var(--brand-soft) !important;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px max(10px, calc((100% - 920px) / 2)) calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .bottom-nav-icon {
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    /* LINE Share Button & Modal */
+    .btn-line {
+      background: var(--line-green);
+      color: #ffffff;
+    }
+
+    .btn-line:hover:not(:disabled) {
+      background: var(--line-green-hover);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎛️</div>
+        <span>QC Operate Simulater</span>
+      </div>
+      <nav class="nav-actions" aria-label="บัญชีผู้ใช้">
+        <span id="topbar-user-chip" class="user-chip hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-secondary btn-sm hidden">เปลี่ยนผู้ใช้</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN SCREEN -->
+    <section id="view-login" class="card login-card">
+      <div class="hero-header" style="margin-bottom: 12px;">
+        <div>
+          <span class="badge badge-brand">ระบบลงชื่อเข้าใช้ฝึกปฏิบัติ QC</span>
+        </div>
+        <h1>QC Operate Simulater</h1>
+        <p style="margin-bottom: 0;">ลงชื่อเข้าใช้ด้วยรหัสพนักงานเพื่อบันทึกคะแนนและวิเคราะห์ผลรายบุคคล</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-emp-id">รหัสพนักงาน *</label>
+          <input type="text" id="login-emp-id" class="input" placeholder="เช่น QC-001 หรือ 650124" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="login-name">ชื่อ-นามสกุล *</label>
+          <input type="text" id="login-name" class="input" placeholder="เช่น สมชาย ใจดี" maxlength="50" required>
+        </div>
+        <div class="field">
+          <label for="login-shift">แผนก</label>
+          <select id="login-shift" class="select">
+            <option value="Quality control A">Quality control A</option>
+            <option value="Quality control B">Quality control B</option>
+            <option value="Quality control C">Quality control C</option>
+            <option value="QC Lab / ควบคุมคุณภาพ">QC Lab / ควบคุมคุณภาพ</option>
+            <option value="คลังสินค้า / Conveyer">คลังสินค้า / Conveyer</option>
+          </select>
+        </div>
+
+        <div id="login-error" class="inline-error hidden"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">เข้าสู่ระบบและเริ่มใช้งาน</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- START SCREEN -->
+    <section id="view-start" class="card hidden">
+      <div class="hero-header">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="badge badge-sample">สถานการณ์จำลองตัวอย่าง (Sample Simulation)</span>
+          <span id="start-operator-badge" class="badge badge-brand">ผู้ปฏิบัติงาน: -</span>
+        </div>
+        <h1>QC Operate Simulater</h1>
+        <p style="margin-bottom: 0;">ฝึกทักษะ QC: ปรับปั๊ม <strong>Cobb / Water Drop</strong> • ขีดเส้น <strong>MD/CD</strong> • ตัดตัวอย่าง <strong>Ring Crush</strong> • ตรวจ <strong>Stock</strong></p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="scenario-filter">เลือกชุดสถานการณ์</label>
+          <select id="scenario-filter" class="select">
+            <option value="all">ทั้งหมด (รวม 5 หมวด — 15 ข้อ)</option>
+            <option value="cobb">ค่า Cobb (สาร Sizing — 3 ข้อ)</option>
+            <option value="waterdrop">ค่า Water Drop (สารส้ม — 3 ข้อ)</option>
+            <option value="mdcd">ขีดเส้น MD / CD (3 ข้อ)</option>
+            <option value="rct">ตัดตัวอย่าง Ring Crush CD (3 ข้อ)</option>
+            <option value="stock">ตรวจ Stock จาก Conveyer (3 ข้อ)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="start-convention-select">ทิศทางหัวหมุนปั๊ม</label>
+          <select id="start-convention-select" class="select">
+            <option value="iwaki">สกรูกลไก (IWAKI AX): ตามเข็ม ↻ ลด % | ทวนเข็ม ↺ เพิ่ม %</option>
+            <option value="dial">หน้าปัด 0→100%: ตามเข็ม ↻ เพิ่ม % | ทวนเข็ม ↺ ลด %</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rules-chips">
+        <span class="rule-chip">🎯 ถูกทิศทาง +100</span>
+        <span class="rule-chip">✨ เข้าเป้า +50</span>
+        <span class="rule-chip">🔥 Streak +25</span>
+        <span class="rule-chip">👁️ แสดงผลหลังกดยืนยัน</span>
+      </div>
+
+      <div id="mascot-start"></div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="start-pump-game-btn" class="btn btn-primary" style="flex: 1;">▶ เริ่มเล่นเกม</button>
+      </div>
+    </section>
+
+    <!-- PUMP DIAL SIMULATOR SCREEN -->
+    <section id="view-pump" class="hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">ผู้เล่น</span>
+          <span id="pump-hud-player" class="hud-value">-</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">สถานการณ์ที่</span>
+          <span id="pump-hud-progress" class="hud-value">1 / 6</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">คะแนนรวม</span>
+          <span id="pump-hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ต่อเนื่อง (Streak)</span>
+          <span id="pump-hud-streak" class="hud-value streak">🔥 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="question-meta">
+          <span class="badge badge-sample">สถานการณ์จำลองตัวอย่าง (Sample Simulation)</span>
+          <span id="pump-grade-badge" class="badge badge-brand">เกรดกระดาษ: KI</span>
+          <span id="pump-chem-badge" class="badge badge-teal">ปั๊มจ่าย: สาร Sizing</span>
+        </div>
+
+        <h2 id="pump-scenario-title" style="margin-bottom: 6px;">-</h2>
+        <p id="pump-scenario-desc" style="margin-bottom: 10px;">-</p>
+        <div id="mascot-game"></div>
+
+        <div id="pump-sim-grid" class="sim-grid">
+          <!-- Left: Interactive Rotary Dial -->
+          <div class="dial-panel">
+            <strong id="dial-panel-title" style="font-size: 0.95rem;">หัวหมุนปรับระยะชัก Diaphragm Pump</strong>
+            <div class="dial-wrapper" id="dial-wrapper" title="คลิกลากเพื่อหมุนปรับ หรือใช้ปุ่มด้านล่าง">
+              <svg class="dial-svg" id="dial-svg" viewBox="0 0 220 220" aria-label="หน้าปัดหมุนปรับ Diaphragm Pump">
+                <circle cx="110" cy="110" r="105" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
+                <circle cx="110" cy="110" r="76" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+                <!-- Tick marks and scale numbers generated via JS -->
+                <g id="dial-ticks"></g>
+                <text x="110" y="201" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">% STROKE</text>
+                <!-- Rotating Knob Group -->
+                <g id="dial-knob" transform="rotate(0 110 110)">
+                  <circle cx="110" cy="110" r="50" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+                  <circle cx="110" cy="110" r="40" fill="#334155" />
+                  <!-- Indicator line -->
+                  <rect x="106.5" y="61" width="7" height="24" rx="3.5" fill="#f59e0b" />
+                  <circle cx="110" cy="110" r="9" fill="#94a3b8" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="dial-controls">
+              <button type="button" id="dial-ccw-btn" class="btn btn-secondary btn-sm">↺ หมุนทวนเข็มนาฬิกา</button>
+              <button type="button" id="dial-cw-btn" class="btn btn-secondary btn-sm">↻ หมุนตามเข็มนาฬิกา</button>
+            </div>
+
+            <div class="dial-readout">
+              <div class="readout-box">
+                <span class="readout-label">ระยะชักปั๊ม (% Stroke)</span>
+                <span id="dial-stroke-val" class="readout-val">75%</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">ทิศทางที่หมุน</span>
+                <span id="dial-dir-val" class="readout-val" style="font-size: 0.92rem;">ยังไม่หมุน</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Lab Metric Gauge & Pump Convention -->
+          <div class="cobb-panel">
+            <div class="cobb-gauge-box">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                <strong id="metric-title" style="font-size: 0.95rem;">ค่า Cobb (g/m²)</strong>
+                <span id="metric-target-label" style="font-size: 0.82rem; font-weight: 600; color: var(--success);">เป้าหมาย: 25 – 35 g/m²</span>
+              </div>
+              <div style="font-size: 1.6rem; font-weight: 700; margin-top: 4px;" id="metric-live-val">18 g/m² (ผลแล็บตั้งต้น)</div>
+              <div class="cobb-scale">
+                <div id="metric-target-band" class="cobb-target-band" style="left: 37.5%; width: 25%;"></div>
+                <div id="metric-marker" class="cobb-marker" style="left: 20%;"></div>
+              </div>
+              <div class="cobb-labels">
+                <span id="metric-min-label">10 (Cobb ต่ำ / กันน้ำสูง)</span>
+                <span id="metric-max-label">50 (Cobb สูง / ซึมน้ำมาก)</span>
+              </div>
+            </div>
+
+            <div class="convention-box">
+              <label for="pump-convention-select" style="display: block; font-weight: 600; margin-bottom: 6px; color: var(--ink);">ทิศทางหัวหมุนตามรุ่นปั๊ม:</label>
+              <select id="pump-convention-select" class="select" style="font-size: 0.86rem; padding: 8px 10px;">
+                <option value="iwaki">แบบสกรูกลไก (เช่น IWAKI AX): ตามเข็ม ↻ = ลด % | ทวนเข็ม ↺ = เพิ่ม %</option>
+                <option value="dial">แบบหน้าปัดตัวเลข (0→100%): ตามเข็ม ↻ = เพิ่ม % | ทวนเข็ม ↺ = ลด %</option>
+              </select>
+              <div id="convention-hint" style="margin-top: 6px; color: var(--muted); font-size: 0.8rem;"></div>
+            </div>
+
+            <div id="pump-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+              <span id="pump-feedback-title" class="feedback-title"></span>
+              <span id="pump-feedback-exp"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MD / CD Interactive Drawing Stage -->
+        <div id="mdcd-grid" class="mdcd-grid hidden">
+          <div class="paper-stage-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">คลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง</strong>
+              <button type="button" id="mdcd-clear-btn" class="btn btn-secondary btn-sm">ล้างเส้น / ลากใหม่</button>
+            </div>
+
+            <svg id="mdcd-svg" class="mdcd-svg" viewBox="0 0 440 300" aria-label="พื้นที่ลากเส้นทิศทาง MD และ CD ของกระดาษ">
+              <defs>
+                <marker id="arrow-user" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+                </marker>
+                <marker id="arrow-ref" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+                <marker id="arrow-flow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                </marker>
+              </defs>
+              <!-- Dynamic paper & machine diagram rendered by JS -->
+              <g id="mdcd-diagram"></g>
+              <!-- Reference answer line (revealed after confirm) -->
+              <g id="mdcd-ref-layer" class="hidden"></g>
+              <!-- User drawn line -->
+              <line id="mdcd-user-line" x1="0" y1="0" x2="0" y2="0" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-user)" class="hidden" />
+            </svg>
+
+            <div class="dial-readout" style="max-width: 460px;">
+              <div class="readout-box">
+                <span class="readout-label">เส้นที่ลาก</span>
+                <span id="mdcd-line-status" class="readout-val" style="font-size: 0.95rem;">ยังไม่ได้ลากเส้น</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">แนวเส้น</span>
+                <span id="mdcd-angle-status" class="readout-val" style="font-size: 0.95rem;">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cobb-panel">
+            <div class="mdcd-info-box" style="padding: 10px 12px; font-size: 0.82rem;">
+              <strong>MD</strong> = ตามแนวเครื่องจักร • <strong>CD</strong> = ขวางแนวเครื่องจักร (90°)
+              <div id="mdcd-cue-text" style="color: var(--brand); font-weight: 600; margin-top: 2px;"></div>
+            </div>
+
+            <div id="mdcd-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+              <span id="mdcd-feedback-title" class="feedback-title"></span>
+              <span id="mdcd-feedback-exp"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ring Crush Test (CD) Cutting Simulator Stage -->
+        <div id="rct-grid" class="mdcd-grid hidden">
+          <div class="paper-stage-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">สังเกตลายเส้นใยบนแผ่นกระดาษ แล้ววางแนวตัดตัวอย่าง</strong>
+              <button type="button" id="rct-rotate-btn" class="btn btn-secondary btn-sm">🔄 หมุนมีดตัด 90°</button>
+            </div>
+
+            <svg id="rct-svg" class="mdcd-svg" viewBox="0 0 440 300" aria-label="พื้นที่จำลองตัดตัวอย่าง Ring Crush Test ด้าน CD">
+              <!-- Fiber grain paper sheet + cutter strip rendered by JS -->
+              <g id="rct-paper-layer"></g>
+              <g id="rct-ref-layer" class="hidden"></g>
+              <g id="rct-cutter-layer" style="cursor: pointer;"></g>
+            </svg>
+
+            <div class="dial-readout" style="max-width: 460px;">
+              <div class="readout-box">
+                <span class="readout-label">ขนาดแถบตัดมาตรฐาน</span>
+                <span class="readout-val" style="font-size: 0.95rem;">12.7 × 152.4 มม.</span>
+              </div>
+              <div class="readout-box">
+                <span class="readout-label">แนวที่วางมีดตัด</span>
+                <span id="rct-orient-status" class="readout-val" style="font-size: 0.95rem;">แนวนอน (Horizontal)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cobb-panel">
+            <div class="mdcd-info-box">
+              <strong style="font-size: 0.95rem;">หลักการตัดตัวอย่าง Ring Crush Test (CD)</strong>
+              <div class="mdcd-legend">
+                <div>• <strong>ขนาดชิ้นทดสอบ:</strong> แถบยาว 152.4 มม. × กว้าง (สูง) 12.7 มม. นำมาม้วนเป็นวงแหวนใส่ใน Holder</div>
+                <div>• <strong>ทิศทางแรงกด:</strong> เครื่องจะกดทับจากด้านบนลงล่าง (ตามแนวความสูง 12.7 มม. ของวงแหวน)</div>
+                <div>• <strong>เป้าหมาย:</strong> ต้องการวัดแรงกดด้าน <strong>CD</strong> — คลิกบนกระดาษหรือกดปุ่ม <strong>🔄 หมุนมีดตัด 90°</strong> เพื่อเลือกแนวตัด</div>
+              </div>
+            </div>
+
+            <!-- Visual Ring Crush Cylinder Preview (revealed after confirm) -->
+            <div id="rct-ring-preview" class="mdcd-info-box hidden" style="text-align: center;">
+              <strong style="font-size: 0.9rem; display: block; margin-bottom: 6px;">จำลองการม้วนวงแหวนเข้าเครื่อง Ring Crush</strong>
+              <svg id="rct-ring-svg" viewBox="0 0 220 120" style="width: 100%; max-width: 220px; height: auto;"></svg>
+            </div>
+
+            <div id="rct-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+              <span id="rct-feedback-title" class="feedback-title"></span>
+              <span id="rct-feedback-exp"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stock & Conveyer Inspection Stage -->
+        <div id="stock-grid" class="mdcd-grid hidden">
+          <div class="paper-stage-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">สภาพม้วนกระดาษจริงบนสายพาน Conveyer</strong>
+              <span class="badge badge-brand">ตรวจเทียบกับข้อมูลที่จะบันทึก</span>
+            </div>
+
+            <svg id="stock-svg" class="mdcd-svg" viewBox="0 0 440 280" style="cursor: default;" aria-label="ภาพจำลองม้วนกระดาษบนสายพาน Conveyer">
+              <g id="stock-conveyer-layer"></g>
+            </svg>
+
+            <div class="mdcd-info-box" style="width: 100%; font-size: 0.84rem;">
+              <strong>สิ่งที่ต้องสังเกต:</strong> ตรวจดูขนาดม้วน (ม้วนใหญ่ / ม้วนเล็ก), ป้าย Tag จริงบนม้วน, หน้ากว้าง (Size) และน้ำหนักชั่งจริงบนสายพาน ว่าตรงกับข้อมูลที่ระบบ Conveyer ส่งมาหรือไม่
+            </div>
+          </div>
+
+          <div class="cobb-panel">
+            <div class="stock-form-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <strong style="font-size: 0.95rem;">ข้อมูลที่ส่งจาก Conveyer เพื่อบันทึก Stock</strong>
+                <button type="button" id="stock-swap-btn" class="btn btn-secondary btn-sm hidden">⇄ สลับน้ำหนัก 2 ม้วน</button>
+              </div>
+
+              <div id="stock-rolls-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+              <label class="flag-check-row">
+                <input type="checkbox" id="stock-flag-check" style="width: 18px; height: 18px; accent-color: var(--warning); cursor: pointer;">
+                <span>🚩 แจ้งเตือน: พบข้อมูลจาก Conveyer ผิดพลาด / ไม่ตรงกับม้วนจริง (แก้ไขให้ถูกต้องแล้ว)</span>
+              </label>
+            </div>
+
+            <div id="stock-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+              <span id="stock-feedback-title" class="feedback-title"></span>
+              <span id="stock-feedback-exp"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <button type="button" id="pump-quit-btn" class="btn btn-secondary btn-sm">กลับหน้าแรก</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="pump-confirm-btn" class="btn btn-primary">ยืนยันการหมุนปรับปั๊ม</button>
+            <button type="button" id="pump-next-btn" class="btn btn-primary hidden">สถานการณ์ถัดไป</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="view-result" class="card hidden">
+      <div class="result-hero">
+        <span id="result-level-badge" class="badge badge-brand">สรุปผลการฝึกปรับปั๊ม</span>
+        <div id="result-score" class="result-score-big">0 คะแนน</div>
+        <p id="result-subtitle" style="margin-bottom: 0;">ผู้เล่น: -</p>
+      </div>
+
+      <div id="mascot-result"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="stat-correct" class="stat-val">0 / 0</div>
+          <div class="stat-lbl">หมุนถูกทิศทาง</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-accuracy" class="stat-val">0%</div>
+          <div class="stat-lbl">ความแม่นยำ</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-streak" class="stat-val">0</div>
+          <div class="stat-lbl">ตอบถูกต่อเนื่องสูงสุด</div>
+        </div>
+      </div>
+
+      <h2>ทบทวนสถานการณ์และคำอธิบาย</h2>
+      <div id="review-list" class="review-list"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button type="button" id="play-again-btn" class="btn btn-primary">เล่นอีกครั้ง</button>
+        <button type="button" id="result-share-btn" class="btn btn-line">📤 แชร์คะแนนผ่าน LINE</button>
+        <button type="button" id="result-ranking-btn" class="btn btn-secondary">🏆 ดูอันดับ Ranking</button>
+        <button type="button" id="result-analytics-btn" class="btn btn-secondary">📊 ดูวิเคราะห์ผลรายบุคคล</button>
+        <button type="button" id="result-home-btn" class="btn btn-secondary">กลับหน้าแรก</button>
+      </div>
+    </section>
+
+    <!-- ANALYTICS SCREEN -->
+    <section id="view-analytics" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <h1 style="margin-bottom: 4px;">วิเคราะห์ความเข้าใจในการทำงานรายบุคคล</h1>
+          <p style="margin-bottom: 0;">สรุปผลการทดสอบแยกตามพนักงานและหมวดทักษะ QC (บันทึกข้อมูลบนเบราว์เซอร์เครื่องนี้)</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="analytics-clear-btn" class="btn btn-secondary btn-sm" style="color: var(--danger);">ล้างประวัติทั้งหมด</button>
+          <button type="button" id="analytics-clear-confirm-btn" class="btn btn-primary btn-sm hidden" style="background: var(--danger);">ยืนยันลบประวัติ</button>
+          <button type="button" id="analytics-back-btn" class="btn btn-primary btn-sm">กลับไปเล่นเกม</button>
+        </div>
+      </div>
+
+      <div id="analytics-kpis" class="kpi-grid"></div>
+
+      <div class="field" style="max-width: 320px;">
+        <label for="analytics-emp-filter">กรองดูเฉพาะพนักงาน</label>
+        <select id="analytics-emp-filter" class="select">
+          <option value="all">พนักงานทุกคน</option>
+        </select>
+      </div>
+
+      <h2>ตารางวิเคราะห์ทักษะรายบุคคล</h2>
+      <div id="analytics-table-wrap"></div>
+
+      <div id="analytics-detail-panel" class="hidden" style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h2 id="analytics-detail-title" style="margin-bottom: 0;">รายละเอียดคำตอบ</h2>
+          <button type="button" id="analytics-detail-close" class="btn btn-secondary btn-sm">ปิดรายละเอียด</button>
+        </div>
+        <div id="analytics-detail-list" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- RANKING / LEADERBOARD SCREEN -->
+    <section id="view-ranking" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <h1 style="margin-bottom: 4px;">🏆 อันดับคะแนน (Ranking)</h1>
+          <p style="margin-bottom: 0;">จัดอันดับผู้ปฏิบัติงานตามคะแนนสูงสุดที่ทำได้ใน QC Operate Simulater (อ้างอิงจากผลการเล่นจริงบนเครื่องนี้)</p>
+        </div>
+        <button type="button" id="ranking-back-btn" class="btn btn-primary btn-sm">กลับไปเล่นเกม</button>
+      </div>
+
+      <div id="ranking-podium" class="podium-grid"></div>
+
+      <h2>ตารางอันดับคะแนนทั้งหมด</h2>
+      <div id="ranking-table-wrap"></div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="เมนูมือถือ">
+    <button type="button" id="mnav-home-btn" class="bottom-nav-btn active">
+      <span class="bottom-nav-icon">🏠</span>
+      <span>หน้าแรก</span>
+    </button>
+    <button type="button" id="mnav-ranking-btn" class="bottom-nav-btn">
+      <span class="bottom-nav-icon">🏆</span>
+      <span>Ranking</span>
+    </button>
+    <button type="button" id="mnav-analytics-btn" class="bottom-nav-btn">
+      <span class="bottom-nav-icon">📊</span>
+      <span>วิเคราะห์ผล</span>
+    </button>
+    <button type="button" id="mnav-share-btn" class="bottom-nav-btn">
+      <span class="bottom-nav-icon">📤</span>
+      <span>แชร์ LINE</span>
+    </button>
+  </nav>
+
+  <!-- LINE SHARE MODAL -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-sheet">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h2 id="share-modal-title" style="margin: 0; font-size: 1.12rem;">📤 คัดลอกลิงก์แชร์เข้ากลุ่ม LINE</h2>
+        <button type="button" id="share-close-btn" class="btn btn-secondary btn-sm">ปิด</button>
+      </div>
+      <p style="font-size: 0.84rem; margin-bottom: 12px;">วางลิงก์จากปุ่ม <strong>Publish (แชร์)</strong> ด้านบน หรือลิงก์เว็บแอปที่เปิดสิทธิ์ <strong>ทุกคน (Anyone)</strong> แล้วกดคัดลอกไปวางในกลุ่ม LINE ได้เลย</p>
+
+      <div class="field">
+        <label for="share-url-input">ลิงก์เข้าเล่นเกม *</label>
+        <input type="url" id="share-url-input" class="input" placeholder="วางลิงก์เกมที่นี่ (เช่น https://...)">
+      </div>
+
+      <div class="field">
+        <label for="share-msg-input">ข้อความเชิญเล่น / ผลคะแนน</label>
+        <input type="text" id="share-msg-input" class="input" maxlength="180">
+      </div>
+
+      <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; color: var(--ink); margin-bottom: 12px; cursor: pointer;">
+        <input type="checkbox" id="share-ext-browser-check" checked style="margin-top: 2px; width: 16px; height: 16px; accent-color: var(--line-green);">
+        <span>เติม <code>?openExternalBrowser=1</code> ท้ายลิงก์ เพื่อบังคับเปิดใน Chrome / Safari แทนเบราว์เซอร์ใน LINE (แก้ปัญหาเปิดแล้วหน้าจอขาว/เปล่า)</span>
+      </label>
+
+      <div id="share-url-error" class="inline-error hidden" style="margin-bottom: 8px;"></div>
+      <div id="share-copy-status" style="font-size: 0.84rem; color: var(--success); font-weight: 600; margin-bottom: 10px;" class="hidden">✓ คัดลอกลิงก์และข้อความเรียบร้อยแล้ว! นำไปวางส่งในกลุ่ม LINE ได้เลย</div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="share-copy-btn" class="btn btn-line" style="flex: 1;">📋 คัดลอกลิงก์ + ข้อความส่ง LINE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ALL_SCENARIOS = [
+        // --- COBB SCENARIOS (Sizing Agent Pump) ---
+        {
+          type: 'cobb',
+          grade: 'KI (ตัวอย่าง)',
+          chemical: 'สาร Sizing',
+          metricName: 'ค่า Cobb',
+          unit: 'g/m²',
+          scaleMin: 10,
+          scaleMax: 50,
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีผลิตกระดาษ KI แล้วค่า Cobb ต่ำกว่าเกณฑ์',
+          desc: 'ผลทดสอบจากห้องแล็บพบว่าค่า Cobb อยู่ที่ 18 g/m² (เป้าหมาย 25–35 g/m²) แสดงว่ากระดาษดูดซึมน้ำน้อยเกินไป / จ่ายสาร Sizing มากเกินไป จงหมุนปรับหัวปรับระยะชัก Diaphragm Pump จ่ายสาร Sizing เพื่อดึงค่า Cobb เข้าสู่เกณฑ์',
+          initialStroke: 75,
+          initialVal: 18,
+          targetMin: 25,
+          targetMax: 35,
+          // -1% stroke -> +0.5 g/m² Cobb
+          valPerStroke: -0.5,
+          expectedAction: 'decrease',
+          explanation: 'เมื่อค่า Cobb ต่ำกว่าเกณฑ์ แปลว่ามีสาร Sizing มากเกินไป ต้อง "ลดระยะชักปั๊มสาร Sizing" เพื่อลดการจ่ายสาร (สำหรับปั๊มสกรูกลไกเช่น IWAKI AX คือหมุนตามเข็มนาฬิกา ↻; สำหรับหน้าปัด 0→100% คือหมุนทวนเข็มนาฬิกา ↺)'
+        },
+        {
+          type: 'cobb',
+          grade: 'KI (ตัวอย่าง)',
+          chemical: 'สาร Sizing',
+          metricName: 'ค่า Cobb',
+          unit: 'g/m²',
+          scaleMin: 10,
+          scaleMax: 50,
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีค่า Cobb สูงเกินเกณฑ์ (กระดาษซึมน้ำมาก)',
+          desc: 'ผลทดสอบพบค่า Cobb อยู่ที่ 44 g/m² (เป้าหมาย 25–35 g/m²) กระดาษดูดซึมน้ำมากเกินไปเพราะสาร Sizing ไม่พอ จงหมุนปรับ Diaphragm Pump เพื่อเพิ่มการจ่ายสาร Sizing',
+          initialStroke: 35,
+          initialVal: 44,
+          targetMin: 25,
+          targetMax: 35,
+          valPerStroke: -0.5,
+          expectedAction: 'increase',
+          explanation: 'เมื่อค่า Cobb สูงเกินเกณฑ์ แปลว่าสาร Sizing น้อยเกินไป ต้อง "เพิ่มระยะชักปั๊มสาร Sizing" เพื่อจ่ายสารมากขึ้น (สำหรับปั๊ม IWAKI AX คือหมุนทวนเข็มนาฬิกา ↺; สำหรับหน้าปัด 0→100% คือหมุนตามเข็มนาฬิกา ↻)'
+        },
+        {
+          type: 'cobb',
+          grade: 'KI หนา (ตัวอย่าง)',
+          chemical: 'สาร Sizing',
+          metricName: 'ค่า Cobb',
+          unit: 'g/m²',
+          scaleMin: 10,
+          scaleMax: 50,
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีค่า Cobb ต่ำมากหลังเปลี่ยนม้วนเยื่อ',
+          desc: 'ค่า Cobb ลดลงไปอยู่ที่ 14 g/m² (เป้าหมาย 24–32 g/m²) จากระยะชักปั๊มสาร Sizing เดิม 80% จงหมุนปรับลดการจ่ายสาร Sizing ให้ค่า Cobb กลับมาอยู่ในช่วงเป้าหมาย',
+          initialStroke: 80,
+          initialVal: 14,
+          targetMin: 24,
+          targetMax: 32,
+          valPerStroke: -0.5,
+          expectedAction: 'decrease',
+          explanation: 'ลดระยะชักปั๊มจาก 80% ลงมาประมาณ 50–60% จะช่วยลดปริมาณสาร Sizing และดึงค่า Cobb ขึ้นมาอยู่ในช่วง 24–32 g/m²'
+        },
+
+        // --- WATER DROP SCENARIOS (Alum / สารส้ม Pump) ---
+        {
+          type: 'waterdrop',
+          grade: 'KI / กระดาษลอน (ตัวอย่าง)',
+          chemical: 'สารส้ม (Alum)',
+          metricName: 'ค่า Water Drop',
+          unit: 'วินาที',
+          scaleMin: 0,
+          scaleMax: 120,
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีค่า Water Drop ต่ำ (หยดน้ำซึมเร็วเกินเกณฑ์)',
+          desc: 'ผลทดสอบ Water Drop อยู่ที่ 15 วินาที (เป้าหมาย 45–70 วินาที) หยดน้ำซึมลงเนื้อกระดาษเร็วเกินไป เนื่องจากสารส้ม (Alum) ไม่เพียงพอต่อการช่วยจับเกาะ/ปรับ pH จงหมุนปรับ Diaphragm Pump จ่ายสารส้ม',
+          initialStroke: 30,
+          initialVal: 15,
+          targetMin: 45,
+          targetMax: 70,
+          // +1% stroke of Alum -> +1.5 sec Water Drop
+          valPerStroke: 1.5,
+          expectedAction: 'increase',
+          explanation: 'เมื่อค่า Water Drop ต่ำ (น้ำซึมเร็ว) ต้อง "เพิ่มระยะชักปั๊มสารส้ม (Alum)" เพื่อให้สารส้มช่วยตรึงสารกันซึมและปรับสภาพเยื่อ ทำให้หยดน้ำอยู่บนผิวกระดาษได้นานขึ้นเข้าช่วง 45–70 วินาที'
+        },
+        {
+          type: 'waterdrop',
+          grade: 'KI / กระดาษลอน (ตัวอย่าง)',
+          chemical: 'สารส้ม (Alum)',
+          metricName: 'ค่า Water Drop',
+          unit: 'วินาที',
+          scaleMin: 0,
+          scaleMax: 120,
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีค่า Water Drop สูงเกินเกณฑ์ (หยดน้ำซึมช้าเกินไป)',
+          desc: 'ผลทดสอบ Water Drop อยู่ที่ 105 วินาที (เป้าหมาย 45–70 วินาที) กระดาษต้านน้ำมากเกินไปจากปริมาณสารส้ม (Alum) ที่จ่ายสูงเกิน จงหมุนปรับลดระยะชัก Diaphragm Pump จ่ายสารส้ม',
+          initialStroke: 80,
+          initialVal: 105,
+          targetMin: 45,
+          targetMax: 70,
+          valPerStroke: 1.5,
+          expectedAction: 'decrease',
+          explanation: 'เมื่อค่า Water Drop สูงเกินเกณฑ์ (น้ำซึมช้าเกินไป) ต้อง "ลดระยะชักปั๊มสารส้ม (Alum)" เพื่อลดปริมาณสารส้ม ให้ค่า Water Drop ลดลงเข้าช่วงเป้าหมาย 45–70 วินาที'
+        },
+        {
+          type: 'waterdrop',
+          grade: 'KI (ตัวอย่าง)',
+          chemical: 'สารส้ม (Alum)',
+          metricName: 'ค่า Water Drop',
+          unit: 'วินาที',
+          scaleMin: 0,
+          scaleMax: 120,
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีปรับละเอียดค่า Water Drop ต่ำเล็กน้อย',
+          desc: 'ค่า Water Drop ปัจจุบันอยู่ที่ 30 วินาที (เป้าหมาย 50–75 วินาที) จากระยะชักปั๊มสารส้มเดิม 45% จงหมุนปรับปั๊มสารส้มให้ได้ค่า Water Drop เข้าช่วงเป้าหมาย',
+          initialStroke: 45,
+          initialVal: 30,
+          targetMin: 50,
+          targetMax: 75,
+          valPerStroke: 1.5,
+          expectedAction: 'increase',
+          explanation: 'เพิ่มระยะชักปั๊มสารส้มจาก 45% ขึ้นมาที่ประมาณ 60–70% จะช่วยเพิ่มค่า Water Drop ขึ้นมาอยู่ในช่วง 50–75 วินาทีได้อย่างเหมาะสม'
+        },
+
+        // --- MD / CD DIRECTION DRAWING SCENARIOS ---
+        {
+          type: 'mdcd',
+          grade: 'KI (ตัวอย่าง)',
+          chemical: 'ทดสอบทิศทาง MD / CD',
+          title: 'ขีดเส้นแสดงทิศทาง Machine Direction (MD) จากม้วนกระดาษ',
+          desc: 'ม้วนกระดาษ KI กำลังคลี่แผ่นกระดาษวิ่งไปทางขวา (ตามลูกศรแนวการวิ่งของเครื่องจักร) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Machine Direction (MD)',
+          diagramType: 'reel-horizontal',
+          targetAxis: 'horizontal',
+          targetName: 'Machine Direction (MD)',
+          cue: 'สังเกตม้วนกระดาษด้านซ้ายและลูกศรแนวการวิ่งของเครื่องจักร (แนวนอน)',
+          explanation: 'Machine Direction (MD) คือทิศทางขนานกับแนวการวิ่งของแผ่นกระดาษออกจากม้วน (ในภาพคือแนวนอน ซ้าย ↔ ขวา)'
+        },
+        {
+          type: 'mdcd',
+          grade: 'KI (ตัวอย่าง)',
+          chemical: 'ทดสอบทิศทาง MD / CD',
+          title: 'ขีดเส้นแสดงทิศทาง Cross Direction (CD) บนแผ่นกระดาษ',
+          desc: 'แผ่นกระดาษกำลังวิ่งผ่านเครื่องจักรในแนวนอน (ซ้าย → ขวา) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Cross Direction (CD)',
+          diagramType: 'web-horizontal',
+          targetAxis: 'vertical',
+          targetName: 'Cross Direction (CD)',
+          cue: 'Cross Direction (CD) จะตั้งฉาก 90° กับแนวการวิ่งของเครื่องจักรเสมอ',
+          explanation: 'เมื่อเครื่องจักรวิ่งในแนวนอน ทิศทาง Cross Direction (CD) คือแนวขวางความกว้างหน้ากระดาษ ซึ่งตั้งฉาก 90° (แนวตั้ง บน ↔ ล่าง)'
+        },
+        {
+          type: 'mdcd',
+          grade: 'KI / กระดาษลอน (ตัวอย่าง)',
+          chemical: 'ทดสอบทิศทาง MD / CD',
+          title: 'ขีดเส้นแสดงทิศทาง Machine Direction (MD) เมื่อแผ่นวิ่งแนวตั้ง',
+          desc: 'แผ่นกระดาษกำลังเคลื่อนที่ผ่านลูกกลิ้งขึ้นด้านบน (แนวตั้ง ล่าง → บน) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Machine Direction (MD)',
+          diagramType: 'web-vertical',
+          targetAxis: 'vertical',
+          targetName: 'Machine Direction (MD)',
+          cue: 'สังเกตทิศทางลูกกลิ้งและลูกศรการเคลื่อนที่ของแผ่นกระดาษ (แนวตั้ง)',
+          explanation: 'Machine Direction (MD) จะตามแนวการเคลื่อนที่ของแผ่นกระดาษบนเครื่องจักรเสมอ เมื่อแผ่นวิ่งขึ้นด้านบน MD จึงอยู่ในแนวตั้ง (บน ↔ ล่าง)'
+        },
+
+        // --- RING CRUSH TEST (CD) CUTTING SCENARIOS ---
+        {
+          type: 'rct',
+          grade: 'KI / กระดาษคราฟท์ (ตัวอย่าง)',
+          chemical: 'Ring Crush Test (CD)',
+          title: 'ตัดตัวอย่าง Ring Crush Test (CD) — แผ่นกระดาษลายเส้นใยแนวนอน',
+          desc: 'สังเกตลายเส้นใย (Fiber Grain) บนแผ่นกระดาษตัวอย่างซึ่งเรียงตัวตามแนว MD จงวางและตัดแถบตัวอย่างขนาด 12.7 × 152.4 มม. ให้ถูกต้องเพื่อทดสอบการรับแรงกดด้าน CD',
+          grainAxis: 'horizontal',
+          initialCutterAxis: 'vertical',
+          expectedAxis: 'horizontal',
+          explanation: 'ตามมาตรฐาน TAPPI T 822 / ISO 12192 การทดสอบ Ring Crush ด้าน CD ต้องตัดด้านยาว (152.4 มม.) ให้ "ขนานกับแนวเส้นใย MD" (แนวนอน) เพื่อที่เมื่อม้วนเป็นวงแหวนแล้ว แนวรับแรงกดจากด้านบนลงล่าง (12.7 มม.) จะเป็นด้าน CD'
+        },
+        {
+          type: 'rct',
+          grade: 'KI / กระดาษลอน (ตัวอย่าง)',
+          chemical: 'Ring Crush Test (CD)',
+          title: 'ตัดตัวอย่าง Ring Crush Test (CD) — แผ่นกระดาษลายเส้นใยแนวตั้ง',
+          desc: 'แผ่นกระดาษถูกวางหมุนมาในทิศทางที่ลายเส้นใย (MD) เรียงตัวในแนวตั้ง (บน ↔ ล่าง) จงหมุนมีดตัดเพื่อตัดแถบตัวอย่างขนาด 12.7 × 152.4 มม. สำหรับวัดค่า Ring Crush ด้าน CD',
+          grainAxis: 'vertical',
+          initialCutterAxis: 'horizontal',
+          expectedAxis: 'vertical',
+          explanation: 'เมื่อลายเส้นใย (MD) อยู่ในแนวตั้ง การตัดแถบตัวอย่างเพื่อวัดแรงกดด้าน CD ต้องวางมีดตัดด้านยาว (152.4 มม.) ในแนวตั้งขนานกับเส้นใย MD เพื่อให้แนวตั้งฉาก (CD) รับแรงกดในแนวดิ่ง'
+        },
+        {
+          type: 'rct',
+          grade: 'KI หนา (ตัวอย่าง)',
+          chemical: 'Ring Crush Test (CD)',
+          title: 'ทบทวนการตัดตัวอย่าง Ring Crush (CD) — ระวังสับสนกับ MD',
+          desc: 'สังเกตทิศทางลายเส้นใยบนแผ่นกระดาษอย่างละเอียด แล้วเลือกวางมีดตัดในแนวที่จะทำให้ได้ค่า Ring Crush ด้าน CD (ความต้านทานแรงกดวงแหวนแนวขวางเครื่อง)',
+          grainAxis: 'horizontal',
+          initialCutterAxis: 'vertical',
+          expectedAxis: 'horizontal',
+          explanation: 'จำง่ายๆ: ต้องการวัด Ring Crush ด้าน CD → ให้ตัดแถบยาว (152.4 มม.) ขนานกับ MD เพราะแรงกดในเครื่องจะกระทำตั้งฉากกับความยาวแถบ (แนวสูง 12.7 มม.)'
+        },
+
+        // --- STOCK & CONVEYER INSPECTION SCENARIOS ---
+        {
+          type: 'stock',
+          grade: 'KI-125 (ตัวอย่าง)',
+          chemical: 'ตรวจ Stock ม้วนกระดาษ',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — น้ำหนักม้วนใหญ่/เล็กสลับกัน',
+          desc: 'สายพาน Conveyer ส่งข้อมูลม้วนกระดาษ 2 ม้วนเข้ามาเพื่อบันทึก Stock โปรดตรวจเทียบขนาดม้วนจริงและน้ำหนักชั่งบนสายพาน หากพบความผิดปกติให้แจ้งเตือนและแก้ไขให้ถูกต้องก่อนบันทึก',
+          allowSwap: true,
+          actualRolls: [
+            { id: 'RL-2041', label: 'ม้วนใหญ่', visualSize: 'large', size: 1600, weight: 1850 },
+            { id: 'RL-2042', label: 'ม้วนเล็ก', visualSize: 'small', size: 1200, weight: 620 }
+          ],
+          conveyerRolls: [
+            { id: 'RL-2041', label: 'ม้วนใหญ่', size: 1600, weight: 620 },
+            { id: 'RL-2042', label: 'ม้วนเล็ก', size: 1200, weight: 1850 }
+          ],
+          explanation: 'ม้วนใหญ่ (RL-2041, หน้ากว้าง 1,600 มม.) มีน้ำหนักจริง 1,850 กก. ส่วนม้วนเล็ก (RL-2042, หน้ากว้าง 1,200 มม.) หนัก 620 กก. ข้อมูลจาก Conveyer สลับน้ำหนักกัน จึงต้องแจ้งแก้ไขและสลับน้ำหนักให้ตรงก่อนบันทึก Stock'
+        },
+        {
+          type: 'stock',
+          grade: 'KI-150 (ตัวอย่าง)',
+          chemical: 'ตรวจ Stock ม้วนกระดาษ',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — Size หน้ากว้างไม่ตรงกับม้วนจริง',
+          desc: 'ระบบ Conveyer ส่งข้อมูลม้วน RL-3088 เข้ามาบันทึก Stock แต่เซ็นเซอร์วัดหน้ากว้างจริงบนสายพานได้ค่าไม่ตรงกัน จงตรวจสอบและแก้ไขข้อมูล Size ให้ถูกต้องก่อนบันทึก',
+          allowSwap: false,
+          actualRolls: [
+            { id: 'RL-3088', label: 'ม้วนกลาง', visualSize: 'medium', size: 1400, weight: 1250 }
+          ],
+          conveyerRolls: [
+            { id: 'RL-3088', label: 'ม้วนกลาง', size: 1800, weight: 1250 }
+          ],
+          explanation: 'หน้ากว้างจริงที่วัดได้จากม้วน RL-3088 บนสายพานคือ 1,400 มม. แต่ระบบ Conveyer ส่งมาเป็น 1,800 มม. ต้องแจ้งเตือน Size ไม่ตรงและแก้เป็น 1,400 มม. ก่อนบันทึก Stock'
+        },
+        {
+          type: 'stock',
+          grade: 'KI-185 (ตัวอย่าง)',
+          chemical: 'ตรวจ Stock ม้วนกระดาษ',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — ข้อมูลส่งมาผิดม้วน',
+          desc: 'ม้วนกระดาษจริงบนสายพานเป็นม้วนใหญ่ (ป้าย Tag: RL-5011) แต่ระบบ Conveyer กลับส่งข้อมูลของม้วนเล็ก (RL-5012) เข้ามาแทน จงแจ้งแก้ไขข้อมูลให้ตรงกับม้วนจริงทั้งหมดก่อนบันทึก',
+          allowSwap: false,
+          actualRolls: [
+            { id: 'RL-5011', label: 'ม้วนใหญ่', visualSize: 'large', size: 1600, weight: 1720 }
+          ],
+          conveyerRolls: [
+            { id: 'RL-5012', label: 'ม้วนบนสายพาน', size: 900, weight: 480 }
+          ],
+          explanation: 'ม้วนจริงบนสายพานคือ Tag RL-5011 (หน้ากว้าง 1,600 มม., น้ำหนัก 1,720 กก.) การบันทึกข้อมูล RL-5012 (900 มม., 480 กก.) เข้า Stock จะทำให้ยอดคงคลังผิดพลาดทั้งรหัสม้วน ขนาด และน้ำหนัก'
+        }
+      ];
+
+      let activeScenarios = [];
+
+      let pumpState = {
+        playerName: 'ผู้เล่น',
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        stroke: 75,
+        knobAngle: 0,
+        lastTurnDir: null,
+        answered: false,
+        convention: 'iwaki',
+        history: []
+      };
+
+      const ATTEMPTS_STORAGE_KEY = 'qc_sim_attempts_v1';
+      let currentUser = null;
+      let attempts = [];
+
+      function loadAttempts() {
+        try {
+          const raw = localStorage.getItem(ATTEMPTS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) attempts = parsed;
+          }
+        } catch (e) {}
+      }
+
+      function saveAttempts() {
+        try {
+          localStorage.setItem(ATTEMPTS_STORAGE_KEY, JSON.stringify(attempts));
+        } catch (e) {}
+      }
+
+      loadAttempts();
+
+      const views = {
+        login: document.getElementById('view-login'),
+        start: document.getElementById('view-start'),
+        pump: document.getElementById('view-pump'),
+        result: document.getElementById('view-result'),
+        analytics: document.getElementById('view-analytics'),
+        ranking: document.getElementById('view-ranking')
+      };
+
+      const topbarUserChip = document.getElementById('topbar-user-chip');
+      const navLogoutBtn = document.getElementById('nav-logout-btn');
+      const loginForm = document.getElementById('login-form');
+      const loginEmpId = document.getElementById('login-emp-id');
+      const loginName = document.getElementById('login-name');
+      const loginShift = document.getElementById('login-shift');
+      const loginError = document.getElementById('login-error');
+      const startOperatorBadge = document.getElementById('start-operator-badge');
+
+      const scenarioFilterSelect = document.getElementById('scenario-filter');
+      const startConventionSelect = document.getElementById('start-convention-select');
+
+      const dialTicksEl = document.getElementById('dial-ticks');
+      const dialKnobEl = document.getElementById('dial-knob');
+      const dialSvgEl = document.getElementById('dial-svg');
+      const dialStrokeValEl = document.getElementById('dial-stroke-val');
+      const dialDirValEl = document.getElementById('dial-dir-val');
+
+      const metricTitleEl = document.getElementById('metric-title');
+      const metricTargetLabelEl = document.getElementById('metric-target-label');
+      const metricLiveValEl = document.getElementById('metric-live-val');
+      const metricTargetBandEl = document.getElementById('metric-target-band');
+      const metricMarkerEl = document.getElementById('metric-marker');
+      const metricMinLabelEl = document.getElementById('metric-min-label');
+      const metricMaxLabelEl = document.getElementById('metric-max-label');
+
+      const pumpConventionSelect = document.getElementById('pump-convention-select');
+      const conventionHintEl = document.getElementById('convention-hint');
+      const pumpFeedbackBox = document.getElementById('pump-feedback-box');
+      const pumpFeedbackTitle = document.getElementById('pump-feedback-title');
+      const pumpFeedbackExp = document.getElementById('pump-feedback-exp');
+      const pumpConfirmBtn = document.getElementById('pump-confirm-btn');
+      const pumpNextBtn = document.getElementById('pump-next-btn');
+
+      const pumpSimGrid = document.getElementById('pump-sim-grid');
+      const mdcdGrid = document.getElementById('mdcd-grid');
+      const mdcdSvg = document.getElementById('mdcd-svg');
+      const mdcdDiagram = document.getElementById('mdcd-diagram');
+      const mdcdRefLayer = document.getElementById('mdcd-ref-layer');
+      const mdcdUserLine = document.getElementById('mdcd-user-line');
+      const mdcdLineStatus = document.getElementById('mdcd-line-status');
+      const mdcdAngleStatus = document.getElementById('mdcd-angle-status');
+      const mdcdCueText = document.getElementById('mdcd-cue-text');
+      const mdcdFeedbackBox = document.getElementById('mdcd-feedback-box');
+      const mdcdFeedbackTitle = document.getElementById('mdcd-feedback-title');
+      const mdcdFeedbackExp = document.getElementById('mdcd-feedback-exp');
+
+      let mdcdLine = { hasLine: false, x1: 0, y1: 0, x2: 0, y2: 0 };
+
+      const rctGrid = document.getElementById('rct-grid');
+      const rctSvg = document.getElementById('rct-svg');
+      const rctPaperLayer = document.getElementById('rct-paper-layer');
+      const rctRefLayer = document.getElementById('rct-ref-layer');
+      const rctCutterLayer = document.getElementById('rct-cutter-layer');
+      const rctOrientStatus = document.getElementById('rct-orient-status');
+      const rctRingPreview = document.getElementById('rct-ring-preview');
+      const rctRingSvg = document.getElementById('rct-ring-svg');
+      const rctFeedbackBox = document.getElementById('rct-feedback-box');
+      const rctFeedbackTitle = document.getElementById('rct-feedback-title');
+      const rctFeedbackExp = document.getElementById('rct-feedback-exp');
+
+      let rctCutterAxis = 'horizontal';
+
+      const stockGrid = document.getElementById('stock-grid');
+      const stockConveyerLayer = document.getElementById('stock-conveyer-layer');
+      const stockRollsContainer = document.getElementById('stock-rolls-container');
+      const stockSwapBtn = document.getElementById('stock-swap-btn');
+      const stockFlagCheck = document.getElementById('stock-flag-check');
+      const stockFeedbackBox = document.getElementById('stock-feedback-box');
+      const stockFeedbackTitle = document.getElementById('stock-feedback-title');
+      const stockFeedbackExp = document.getElementById('stock-feedback-exp');
+
+      function showView(name) {
+        Object.keys(views).forEach(key => {
+          views[key].classList.toggle('hidden', key !== name);
+        });
+        const mHome = document.getElementById('mnav-home-btn');
+        const mRank = document.getElementById('mnav-ranking-btn');
+        const mAna = document.getElementById('mnav-analytics-btn');
+        if (mHome && mRank && mAna) {
+          mHome.classList.toggle('active', name === 'login' || name === 'start' || name === 'pump' || name === 'result');
+          mRank.classList.toggle('active', name === 'ranking');
+          mAna.classList.toggle('active', name === 'analytics');
+        }
+      }
+
+      // Cute Paper Mascot ("น้องกระดาษ")
+      function setMascot(containerId, mood, message) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const moodClass = mood === 'cheer' ? ' cheer' : (mood === 'encourage' ? ' encourage' : '');
+        const animClass = mood === 'cheer' ? ' mascot-animate' : '';
+
+        let eyes = '<circle cx="19" cy="24" r="2.2" fill="#1e293b"/><circle cx="31" cy="24" r="2.2" fill="#1e293b"/>';
+        let mouth = '<path d="M21 29 Q25 33 29 29" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>';
+        let deco = '';
+
+        if (mood === 'cheer') {
+          eyes = '<path d="M16.5 24 Q19 20.5 21.5 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>' +
+                 '<path d="M28.5 24 Q31 20.5 33.5 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>';
+          mouth = '<path d="M20 28.5 Q25 34.5 30 28.5 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="1.5"/>';
+          deco = '<text x="39" y="13" font-size="10">✨</text>';
+        } else if (mood === 'encourage') {
+          eyes = '<circle cx="19" cy="24" r="2.2" fill="#1e293b"/><circle cx="31" cy="24" r="2.2" fill="#1e293b"/>';
+          mouth = '<path d="M21 30.5 Q25 28.5 29 30.5" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>';
+          deco = '<text x="39" y="14" font-size="9">💧</text>';
+        } else if (mood === 'focus') {
+          deco = '<text x="39" y="13" font-size="9">🔍</text>';
+        }
+
+        const svg =
+          '<svg width="46" height="46" viewBox="0 0 50 50" aria-hidden="true">' +
+            // Cute arms
+            '<path d="M9 28 Q4 24 6 20" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M41 28 Q46 24 44 20" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+            // Paper body with folded corner
+            '<path d="M12 10 L32 10 L39 17 L39 42 Q39 44 37 44 L13 44 Q11 44 11 42 L11 12 Q11 10 12 10 Z" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>' +
+            '<path d="M32 10 L32 17 L39 17 Z" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round"/>' +
+            // Tiny QC cap
+            '<path d="M16 10 Q25 2 34 10 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>' +
+            // Rosy cheeks
+            '<circle cx="15.5" cy="27.5" r="2.3" fill="#fda4af" opacity="0.8"/>' +
+            '<circle cx="34.5" cy="27.5" r="2.3" fill="#fda4af" opacity="0.8"/>' +
+            eyes + mouth + deco +
+          '</svg>';
+
+        el.innerHTML =
+          '<div class="mascot-bar' + moodClass + animClass + '">' +
+            '<div class="mascot-svg-wrap">' + svg + '</div>' +
+            '<div class="mascot-bubble"><span class="mascot-name">น้องกระดาษ QC</span>' + message + '</div>' +
+          '</div>';
+      }
+
+      // Draw dial ticks and scale numbers (0% - 100%)
+      function renderDialScale(convention) {
+        dialTicksEl.innerHTML = '';
+        const ns = 'http://www.w3.org/2000/svg';
+        for (let pct = 0; pct <= 100; pct += 5) {
+          const norm = convention === 'iwaki' ? (100 - pct) / 100 : pct / 100;
+          const deg = -150 + norm * 300;
+          const isMajor = pct % 10 === 0;
+
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', '110');
+          line.setAttribute('y1', isMajor ? '33' : '37');
+          line.setAttribute('x2', '110');
+          line.setAttribute('y2', '42');
+          line.setAttribute('stroke', isMajor ? '#334155' : '#94a3b8');
+          line.setAttribute('stroke-width', isMajor ? '2.2' : '1.4');
+          line.setAttribute('transform', 'rotate(' + deg + ' 110 110)');
+          dialTicksEl.appendChild(line);
+
+          if (isMajor) {
+            const rad = (deg - 90) * (Math.PI / 180);
+            const rText = 90;
+            const tx = 110 + rText * Math.cos(rad);
+            const ty = 110 + rText * Math.sin(rad);
+
+            const txt = document.createElementNS(ns, 'text');
+            txt.setAttribute('x', tx.toFixed(1));
+            txt.setAttribute('y', ty.toFixed(1));
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('dominant-baseline', 'central');
+            txt.setAttribute('font-size', '10.5');
+            txt.setAttribute('font-weight', '700');
+            txt.setAttribute('fill', '#1e293b');
+            txt.textContent = String(pct);
+            dialTicksEl.appendChild(txt);
+          }
+        }
+      }
+
+      function getKnobAngleFromStroke(stroke, convention) {
+        const norm = convention === 'iwaki' ? (100 - stroke) / 100 : stroke / 100;
+        return -150 + norm * 300;
+      }
+
+      function updateConventionHint() {
+        const sc = activeScenarios[pumpState.index];
+        const chem = sc ? sc.chemical : 'สารเคมี';
+        if (pumpState.convention === 'iwaki') {
+          conventionHintEl.textContent = 'รุ่น IWAKI AX: ตามเข็ม ↻ = ลด % ช่วงชัก (ลด' + chem + ') | ทวนเข็ม ↺ = เพิ่ม % (เพิ่ม' + chem + ')';
+        } else {
+          conventionHintEl.textContent = 'หน้าปัด 0→100%: ตามเข็ม ↻ = เพิ่ม % ช่วงชัก (เพิ่ม' + chem + ') | ทวนเข็ม ↺ = ลด % (ลด' + chem + ')';
+        }
+      }
+
+      function startPumpGame() {
+        const filterVal = scenarioFilterSelect.value;
+        if (filterVal === 'cobb') {
+          activeScenarios = ALL_SCENARIOS.filter(s => s.type === 'cobb');
+        } else if (filterVal === 'waterdrop') {
+          activeScenarios = ALL_SCENARIOS.filter(s => s.type === 'waterdrop');
+        } else if (filterVal === 'mdcd') {
+          activeScenarios = ALL_SCENARIOS.filter(s => s.type === 'mdcd');
+        } else if (filterVal === 'rct') {
+          activeScenarios = ALL_SCENARIOS.filter(s => s.type === 'rct');
+        } else if (filterVal === 'stock') {
+          activeScenarios = ALL_SCENARIOS.filter(s => s.type === 'stock');
+        } else {
+          activeScenarios = ALL_SCENARIOS.slice();
+        }
+
+        const playerName = currentUser ? (currentUser.name + ' (' + currentUser.empId + ')') : 'ผู้เล่น';
+        const chosenConv = startConventionSelect.value || 'iwaki';
+        pumpConventionSelect.value = chosenConv;
+
+        pumpState = {
+          playerName: playerName,
+          index: 0,
+          score: 0,
+          streak: 0,
+          maxStreak: 0,
+          correctCount: 0,
+          stroke: activeScenarios[0].initialStroke || 50,
+          knobAngle: 0,
+          lastTurnDir: null,
+          answered: false,
+          convention: chosenConv,
+          history: []
+        };
+        renderDialScale(pumpState.convention);
+        showView('pump');
+        renderPumpScenario();
+      }
+
+      function renderMdcdDiagram(sc) {
+        const ns = 'http://www.w3.org/2000/svg';
+        mdcdDiagram.innerHTML = '';
+        mdcdRefLayer.innerHTML = '';
+        mdcdRefLayer.classList.add('hidden');
+        clearMdcdLine();
+
+        function el(tag, attrs, parent) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+          (parent || mdcdDiagram).appendChild(node);
+          return node;
+        }
+
+        if (sc.diagramType === 'reel-horizontal') {
+          // Paper sheet extending right from reel
+          el('rect', { x: 85, y: 55, width: 320, height: 190, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
+          // Reel on left
+          el('rect', { x: 35, y: 48, width: 52, height: 204, rx: 22, fill: '#e2e8f0', stroke: '#64748b', 'stroke-width': 2.5 });
+          el('ellipse', { cx: 61, cy: 150, rx: 14, ry: 34, fill: '#94a3b8' });
+          el('text', { x: 61, y: 274, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: '#475569' }).textContent = 'ม้วนกระดาษ';
+          // Machine web flow arrows
+          el('line', { x1: 120, y1: 32, x2: 340, y2: 32, stroke: '#64748b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': 'url(#arrow-flow)' });
+          el('text', { x: 230, y: 22, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }).textContent = 'ทิศทางการวิ่งของเครื่องจักร (Web Flow →)';
+        } else if (sc.diagramType === 'web-horizontal') {
+          // Rollers left & right
+          el('rect', { x: 40, y: 55, width: 360, height: 190, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
+          el('rect', { x: 28, y: 45, width: 22, height: 210, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
+          el('rect', { x: 390, y: 45, width: 22, height: 210, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
+          el('line', { x1: 110, y1: 30, x2: 330, y2: 30, stroke: '#64748b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': 'url(#arrow-flow)' });
+          el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }).textContent = 'ทิศทางการวิ่งของเครื่องจักร (→)';
+        } else {
+          // web-vertical: paper moving upward between top & bottom rollers
+          el('rect', { x: 95, y: 38, width: 250, height: 224, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
+          el('rect', { x: 80, y: 24, width: 280, height: 20, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
+          el('rect', { x: 80, y: 256, width: 280, height: 20, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
+          el('line', { x1: 50, y1: 220, x2: 50, y2: 75, stroke: '#64748b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': 'url(#arrow-flow)' });
+          el('text', { x: 46, y: 242, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#475569' }).textContent = 'แผ่นวิ่งขึ้น ↑';
+        }
+
+        // Reference answer line (hidden until confirm)
+        if (sc.targetAxis === 'horizontal') {
+          el('line', { x1: 140, y1: 150, x2: 330, y2: 150, stroke: '#059669', 'stroke-width': 4, 'stroke-dasharray': '8 5', 'marker-end': 'url(#arrow-ref)' }, mdcdRefLayer);
+          el('text', { x: 235, y: 138, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#059669' }, mdcdRefLayer).textContent = 'แนวที่ถูกต้อง: ' + sc.targetName;
+        } else {
+          el('line', { x1: 220, y1: 220, x2: 220, y2: 80, stroke: '#059669', 'stroke-width': 4, 'stroke-dasharray': '8 5', 'marker-end': 'url(#arrow-ref)' }, mdcdRefLayer);
+          el('text', { x: 232, y: 150, 'text-anchor': 'start', 'font-size': '12', 'font-weight': '700', fill: '#059669' }, mdcdRefLayer).textContent = 'แนวที่ถูกต้อง: ' + sc.targetName;
+        }
+      }
+
+      function clearMdcdLine() {
+        mdcdLine = { hasLine: false, x1: 0, y1: 0, x2: 0, y2: 0 };
+        mdcdUserLine.classList.add('hidden');
+        mdcdLineStatus.textContent = 'ยังไม่ได้ลากเส้น';
+        mdcdAngleStatus.textContent = '-';
+      }
+
+      function getMdcdOrientation() {
+        const dx = Math.abs(mdcdLine.x2 - mdcdLine.x1);
+        const dy = Math.abs(mdcdLine.y2 - mdcdLine.y1);
+        const len = Math.hypot(dx, dy);
+        if (len < 30) return { valid: false, len: len, axis: 'short', label: 'เส้นสั้นเกินไป' };
+        const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI); // 0 = horizontal, 90 = vertical
+        if (angleDeg <= 25) return { valid: true, len: len, axis: 'horizontal', label: 'แนวนอน (Horizontal)' };
+        if (angleDeg >= 65) return { valid: true, len: len, axis: 'vertical', label: 'แนวตั้ง (Vertical)' };
+        return { valid: true, len: len, axis: 'diagonal', label: 'แนวเฉียง (' + Math.round(angleDeg) + '°)' };
+      }
+
+      function renderRctPaper(sc) {
+        const ns = 'http://www.w3.org/2000/svg';
+        rctPaperLayer.innerHTML = '';
+        rctRefLayer.innerHTML = '';
+        rctRefLayer.classList.add('hidden');
+        rctRingPreview.classList.add('hidden');
+
+        function el(tag, attrs, parent) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+          (parent || rctPaperLayer).appendChild(node);
+          return node;
+        }
+
+        // Kraft paper sheet
+        el('rect', { x: 45, y: 28, width: 350, height: 244, rx: 6, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 2.5 });
+
+        // Realistic fiber grain lines (subtle strokes showing fiber alignment)
+        if (sc.grainAxis === 'horizontal') {
+          for (let y = 42; y <= 260; y += 11) {
+            const offset = (y % 22 === 0) ? 14 : 0;
+            el('line', {
+              x1: 58 + offset, y1: y, x2: 382 - (14 - offset), y2: y,
+              stroke: '#c9a873', 'stroke-width': 1.4, 'stroke-dasharray': '18 8 10 6', opacity: '0.85'
+            });
+          }
+          el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' }).textContent = 'สังเกตลายเส้นใยบนแผ่นกระดาษ (คลิกบนแผ่นกระดาษเพื่อหมุนมีดตัด)';
+        } else {
+          for (let x = 60; x <= 380; x += 12) {
+            const offset = (x % 24 === 0) ? 12 : 0;
+            el('line', {
+              x1: x, y1: 40 + offset, x2: x, y2: 260 - (12 - offset),
+              stroke: '#c9a873', 'stroke-width': 1.4, 'stroke-dasharray': '18 8 10 6', opacity: '0.85'
+            });
+          }
+          el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' }).textContent = 'สังเกตลายเส้นใยบนแผ่นกระดาษ (คลิกบนแผ่นกระดาษเพื่อหมุนมีดตัด)';
+        }
+
+        // Reference correct cut overlay (hidden until confirm)
+        if (sc.expectedAxis === 'horizontal') {
+          el('rect', { x: 100, y: 136, width: 240, height: 28, rx: 3, fill: 'rgba(5, 150, 105, 0.16)', stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, rctRefLayer);
+          el('text', { x: 220, y: 128, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้องสำหรับทดสอบ CD (ยาว 152.4 มม. ขนาน MD)';
+        } else {
+          el('rect', { x: 206, y: 45, width: 28, height: 210, rx: 3, fill: 'rgba(5, 150, 105, 0.16)', stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, rctRefLayer);
+          el('text', { x: 220, y: 286, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้องสำหรับทดสอบ CD (ยาว 152.4 มม. ขนาน MD)';
+        }
+
+        rctCutterAxis = sc.initialCutterAxis;
+        renderRctCutter();
+      }
+
+      function renderRctCutter() {
+        const ns = 'http://www.w3.org/2000/svg';
+        rctCutterLayer.innerHTML = '';
+
+        function el(tag, attrs) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+          rctCutterLayer.appendChild(node);
+          return node;
+        }
+
+        if (rctCutterAxis === 'horizontal') {
+          el('rect', { x: 100, y: 136, width: 240, height: 28, rx: 3, fill: 'rgba(79, 70, 229, 0.18)', stroke: '#4f46e5', 'stroke-width': 3 });
+          el('text', { x: 220, y: 154, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#312e81' }).textContent = 'มีดตัดตัวอย่าง 152.4 × 12.7 มม. (แนวนอน)';
+          rctOrientStatus.textContent = 'แนวนอน (Horizontal)';
+        } else {
+          el('rect', { x: 206, y: 45, width: 28, height: 210, rx: 3, fill: 'rgba(79, 70, 229, 0.18)', stroke: '#4f46e5', 'stroke-width': 3 });
+          el('text', {
+            x: 220, y: 150, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#312e81',
+            transform: 'rotate(-90 220 150)'
+          }).textContent = 'มีดตัดตัวอย่าง 152.4 × 12.7 มม. (แนวตั้ง)';
+          rctOrientStatus.textContent = 'แนวตั้ง (Vertical)';
+        }
+      }
+
+      function renderRctRingPreview(isCorrect) {
+        const ns = 'http://www.w3.org/2000/svg';
+        rctRingSvg.innerHTML = '';
+        rctRingPreview.classList.remove('hidden');
+
+        function el(tag, attrs) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+          rctRingSvg.appendChild(node);
+          return node;
+        }
+
+        // Base holder
+        el('rect', { x: 45, y: 88, width: 130, height: 14, rx: 3, fill: '#94a3b8' });
+        // Rolled paper ring
+        el('rect', { x: 70, y: 46, width: 80, height: 42, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 2 });
+        el('ellipse', { cx: 110, cy: 46, rx: 40, ry: 9, fill: '#fefce8', stroke: '#b48a4e', 'stroke-width': 2 });
+        // Compression arrow from top
+        el('line', { x1: 110, y1: 6, x2: 110, y2: 34, stroke: isCorrect ? '#059669' : '#e11d48', 'stroke-width': 3.5 });
+        el('polygon', { points: '104,28 116,28 110,37', fill: isCorrect ? '#059669' : '#e11d48' });
+        el('text', { x: 110, y: 115, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700', fill: isCorrect ? '#059669' : '#e11d48' })
+          .textContent = isCorrect ? 'แรงกดกระทำด้าน CD (ถูกต้อง!)' : 'แรงกดกระทำด้าน MD (ผิดแนว!)';
+      }
+
+      function renderStockStage(sc) {
+        const ns = 'http://www.w3.org/2000/svg';
+        stockConveyerLayer.innerHTML = '';
+        stockRollsContainer.innerHTML = '';
+        stockFlagCheck.checked = false;
+        stockFlagCheck.disabled = false;
+        stockSwapBtn.classList.toggle('hidden', !sc.allowSwap);
+
+        function el(tag, attrs, parent) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+          (parent || stockConveyerLayer).appendChild(node);
+          return node;
+        }
+
+        // Conveyer belt base
+        el('rect', { x: 20, y: 204, width: 400, height: 22, rx: 11, fill: '#475569' });
+        for (let rx = 40; rx <= 400; rx += 40) {
+          el('circle', { cx: rx, cy: 215, r: 6, fill: '#94a3b8' });
+        }
+        el('text', { x: 220, y: 248, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' })
+          .textContent = 'สายพานลำเลียง Conveyer & ตาชั่งจริง (→)';
+
+        const rolls = sc.actualRolls;
+        rolls.forEach((roll, idx) => {
+          const cx = rolls.length === 2 ? (idx === 0 ? 125 : 315) : 220;
+          const r = roll.visualSize === 'large' ? 56 : (roll.visualSize === 'medium' ? 44 : 32);
+          const cy = 204 - r;
+
+          // Paper roll end-view
+          el('circle', { cx: cx, cy: cy, r: r, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 3 });
+          el('circle', { cx: cx, cy: cy, r: Math.round(r * 0.65), fill: 'none', stroke: '#d6b783', 'stroke-width': 1.2, 'stroke-dasharray': '6 4' });
+          el('circle', { cx: cx, cy: cy, r: 10, fill: '#64748b' });
+
+          // Physical Tag & Scale Readout above roll
+          const tagY = cy - r - 48;
+          el('rect', { x: cx - 72, y: Math.max(8, tagY), width: 144, height: 42, rx: 6, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 });
+          el('text', { x: cx, y: Math.max(8, tagY) + 16, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#0f172a' })
+            .textContent = 'Tag: ' + roll.id + ' (' + roll.label + ')';
+          el('text', { x: cx, y: Math.max(8, tagY) + 33, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600', fill: '#059669' })
+            .textContent = 'Size: ' + roll.size + ' มม. | ' + roll.weight + ' กก.';
+        });
+
+        // Build editable Conveyer Stock form cards
+        sc.conveyerRolls.forEach((cRoll, idx) => {
+          const card = document.createElement('div');
+          card.className = 'stock-roll-card';
+
+          const hdr = document.createElement('div');
+          hdr.className = 'stock-roll-header';
+          hdr.textContent = 'รายการที่ ' + (idx + 1) + ' (' + cRoll.label + ')';
+
+          const row = document.createElement('div');
+          row.className = 'stock-fields-row';
+
+          // Roll ID input
+          const fId = document.createElement('div');
+          fId.className = 'stock-field-mini';
+          fId.innerHTML = '<label>รหัสม้วน (Tag)</label><input type="text" class="input stock-id-inp" data-idx="' + idx + '" value="' + cRoll.id + '">';
+
+          // Size input
+          const fSize = document.createElement('div');
+          fSize.className = 'stock-field-mini';
+          fSize.innerHTML = '<label>Size หน้ากว้าง (มม.)</label><input type="number" class="input stock-size-inp" data-idx="' + idx + '" value="' + cRoll.size + '">';
+
+          // Weight input
+          const fWeight = document.createElement('div');
+          fWeight.className = 'stock-field-mini';
+          fWeight.innerHTML = '<label>น้ำหนัก (กก.)</label><input type="number" class="input stock-weight-inp" data-idx="' + idx + '" value="' + cRoll.weight + '">';
+
+          row.appendChild(fId);
+          row.appendChild(fSize);
+          row.appendChild(fWeight);
+          card.appendChild(hdr);
+          card.appendChild(row);
+          stockRollsContainer.appendChild(card);
+        });
+      }
+
+      stockSwapBtn.addEventListener('click', () => {
+        if (pumpState.answered) return;
+        const wInputs = stockRollsContainer.querySelectorAll('.stock-weight-inp');
+        if (wInputs.length >= 2) {
+          const tmp = wInputs[0].value;
+          wInputs[0].value = wInputs[1].value;
+          wInputs[1].value = tmp;
+          stockFlagCheck.checked = true;
+        }
+      });
+
+      function renderPumpScenario() {
+        const sc = activeScenarios[pumpState.index];
+        pumpState.lastTurnDir = null;
+        pumpState.answered = false;
+
+        document.getElementById('pump-hud-player').textContent = pumpState.playerName;
+        document.getElementById('pump-hud-progress').textContent = (pumpState.index + 1) + ' / ' + activeScenarios.length;
+        document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
+        document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
+
+        document.getElementById('pump-grade-badge').textContent = 'เกรดกระดาษ: ' + sc.grade;
+        document.getElementById('pump-chem-badge').textContent = (sc.type === 'mdcd' || sc.type === 'rct' || sc.type === 'stock') ? sc.chemical : ('ปั๊มจ่าย: ' + sc.chemical);
+        document.getElementById('pump-scenario-title').textContent = (pumpState.index + 1) + '. ' + sc.title;
+        document.getElementById('pump-scenario-desc').textContent = sc.desc;
+        setMascot('mascot-game', 'focus', 'สังเกตข้อมูลให้ดี แล้วลงมือปรับ/ตอบได้เลยครับ 💪');
+
+        pumpConfirmBtn.classList.remove('hidden');
+        pumpNextBtn.classList.add('hidden');
+        pumpNextBtn.textContent = pumpState.index === activeScenarios.length - 1 ? 'ดูผลสรุป' : 'สถานการณ์ถัดไป';
+
+        if (sc.type === 'mdcd') {
+          pumpSimGrid.classList.add('hidden');
+          rctGrid.classList.add('hidden');
+          stockGrid.classList.add('hidden');
+          mdcdGrid.classList.remove('hidden');
+          pumpConfirmBtn.textContent = 'ยืนยันการขีดเส้น';
+          mdcdCueText.textContent = 'คำใบ้: ' + sc.cue;
+          mdcdFeedbackBox.classList.add('hidden');
+          mdcdFeedbackBox.classList.remove('correct', 'wrong');
+          renderMdcdDiagram(sc);
+          return;
+        }
+
+        if (sc.type === 'rct') {
+          pumpSimGrid.classList.add('hidden');
+          mdcdGrid.classList.add('hidden');
+          stockGrid.classList.add('hidden');
+          rctGrid.classList.remove('hidden');
+          pumpConfirmBtn.textContent = 'ยืนยันการตัดตัวอย่าง';
+          rctFeedbackBox.classList.add('hidden');
+          rctFeedbackBox.classList.remove('correct', 'wrong');
+          renderRctPaper(sc);
+          return;
+        }
+
+        if (sc.type === 'stock') {
+          pumpSimGrid.classList.add('hidden');
+          mdcdGrid.classList.add('hidden');
+          rctGrid.classList.add('hidden');
+          stockGrid.classList.remove('hidden');
+          pumpConfirmBtn.textContent = 'ยืนยันและบันทึก Stock';
+          stockFeedbackBox.classList.add('hidden');
+          stockFeedbackBox.classList.remove('correct', 'wrong');
+          renderStockStage(sc);
+          return;
+        }
+
+        // Pump scenario
+        mdcdGrid.classList.add('hidden');
+        rctGrid.classList.add('hidden');
+        stockGrid.classList.add('hidden');
+        pumpSimGrid.classList.remove('hidden');
+        pumpConfirmBtn.textContent = 'ยืนยันการหมุนปรับปั๊ม';
+
+        pumpState.stroke = sc.initialStroke;
+        pumpState.knobAngle = getKnobAngleFromStroke(pumpState.stroke, pumpState.convention);
+        document.getElementById('dial-panel-title').textContent = 'หัวหมุนปรับปั๊ม (' + sc.chemical + ')';
+
+        metricTitleEl.textContent = sc.metricName + ' (' + sc.unit + ')';
+        metricTargetLabelEl.textContent = 'เป้าหมาย: ' + sc.targetMin + ' – ' + sc.targetMax + ' ' + sc.unit;
+        metricMinLabelEl.textContent = sc.minLabel;
+        metricMaxLabelEl.textContent = sc.maxLabel;
+
+        const span = sc.scaleMax - sc.scaleMin;
+        const bandLeft = ((sc.targetMin - sc.scaleMin) / span) * 100;
+        const bandWidth = ((sc.targetMax - sc.targetMin) / span) * 100;
+        metricTargetBandEl.style.left = Math.max(0, bandLeft) + '%';
+        metricTargetBandEl.style.width = Math.max(5, bandWidth) + '%';
+
+        pumpFeedbackBox.classList.add('hidden');
+        pumpFeedbackBox.classList.remove('correct', 'wrong');
+
+        updateConventionHint();
+        updatePumpDialUI();
+      }
+
+      function getCurrentSimulatedVal() {
+        const sc = activeScenarios[pumpState.index];
+        const deltaStroke = pumpState.stroke - sc.initialStroke;
+        const rawVal = sc.initialVal + deltaStroke * sc.valPerStroke;
+        const clamped = Math.max(sc.scaleMin * 0.5, Math.min(sc.scaleMax * 1.15, rawVal));
+        return Math.round(clamped * 10) / 10;
+      }
+
+      function updatePumpDialUI() {
+        dialKnobEl.setAttribute('transform', 'rotate(' + pumpState.knobAngle + ' 110 110)');
+        dialStrokeValEl.textContent = pumpState.stroke + '%';
+
+        if (!pumpState.lastTurnDir) {
+          dialDirValEl.textContent = 'ยังไม่หมุน';
+        } else if (pumpState.lastTurnDir === 'cw') {
+          dialDirValEl.textContent = 'ตามเข็มนาฬิกา ↻';
+        } else {
+          dialDirValEl.textContent = 'ทวนเข็มนาฬิกา ↺';
+        }
+
+        const sc = activeScenarios[pumpState.index];
+        const displayVal = pumpState.answered ? getCurrentSimulatedVal() : sc.initialVal;
+        metricLiveValEl.textContent = displayVal + ' ' + sc.unit + (pumpState.answered ? ' (ผลหลังปรับปั๊ม)' : ' (ผลแล็บตั้งต้น)');
+
+        if (displayVal >= sc.targetMin && displayVal <= sc.targetMax) {
+          metricLiveValEl.style.color = 'var(--success)';
+        } else {
+          metricLiveValEl.style.color = 'var(--danger)';
+        }
+
+        const span = sc.scaleMax - sc.scaleMin;
+        const markerPct = Math.max(2, Math.min(98, ((displayVal - sc.scaleMin) / span) * 100));
+        metricMarkerEl.style.left = markerPct + '%';
+      }
+
+      function rotateDial(dir, stepPercent) {
+        if (pumpState.answered) return;
+        const step = stepPercent || 5;
+        pumpState.lastTurnDir = dir;
+
+        let strokeDelta = 0;
+        if (pumpState.convention === 'iwaki') {
+          strokeDelta = dir === 'cw' ? -step : step;
+        } else {
+          strokeDelta = dir === 'cw' ? step : -step;
+        }
+
+        pumpState.stroke = Math.max(0, Math.min(100, pumpState.stroke + strokeDelta));
+        pumpState.knobAngle = getKnobAngleFromStroke(pumpState.stroke, pumpState.convention);
+        updatePumpDialUI();
+      }
+
+      document.getElementById('dial-cw-btn').addEventListener('click', () => rotateDial('cw', 5));
+      document.getElementById('dial-ccw-btn').addEventListener('click', () => rotateDial('ccw', 5));
+
+      // Pointer drag rotation on SVG dial
+      (function setupDialDrag() {
+        let dragging = false;
+        let lastAngle = 0;
+        let accumAngle = 0;
+
+        function getPointerAngle(e) {
+          const rect = dialSvgEl.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+        }
+
+        dialSvgEl.addEventListener('pointerdown', (e) => {
+          if (pumpState.answered) return;
+          dragging = true;
+          lastAngle = getPointerAngle(e);
+          accumAngle = 0;
+          dialSvgEl.setPointerCapture(e.pointerId);
+        });
+
+        dialSvgEl.addEventListener('pointermove', (e) => {
+          if (!dragging || pumpState.answered) return;
+          const cur = getPointerAngle(e);
+          let diff = cur - lastAngle;
+          if (diff > 180) diff -= 360;
+          if (diff < -180) diff += 360;
+          lastAngle = cur;
+          accumAngle += diff;
+
+          if (Math.abs(accumAngle) >= 15) {
+            const dir = accumAngle > 0 ? 'cw' : 'ccw';
+            rotateDial(dir, 5);
+            accumAngle = 0;
+          }
+        });
+
+        dialSvgEl.addEventListener('pointerup', () => { dragging = false; });
+        dialSvgEl.addEventListener('pointercancel', () => { dragging = false; });
+      })();
+
+      pumpConventionSelect.addEventListener('change', () => {
+        pumpState.convention = pumpConventionSelect.value;
+        startConventionSelect.value = pumpState.convention;
+        renderDialScale(pumpState.convention);
+        pumpState.knobAngle = getKnobAngleFromStroke(pumpState.stroke, pumpState.convention);
+        updateConventionHint();
+        updatePumpDialUI();
+      });
+
+      // Pointer drag line drawing on MD / CD SVG
+      (function setupMdcdDraw() {
+        let drawing = false;
+
+        function getSvgCoords(e) {
+          const rect = mdcdSvg.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const x = ((clientX - rect.left) / rect.width) * 440;
+          const y = ((clientY - rect.top) / rect.height) * 300;
+          return {
+            x: Math.max(10, Math.min(430, x)),
+            y: Math.max(10, Math.min(290, y))
+          };
+        }
+
+        function updateLineDisplay() {
+          mdcdUserLine.setAttribute('x1', mdcdLine.x1.toFixed(1));
+          mdcdUserLine.setAttribute('y1', mdcdLine.y1.toFixed(1));
+          mdcdUserLine.setAttribute('x2', mdcdLine.x2.toFixed(1));
+          mdcdUserLine.setAttribute('y2', mdcdLine.y2.toFixed(1));
+          mdcdUserLine.classList.remove('hidden');
+
+          const info = getMdcdOrientation();
+          if (!info.valid) {
+            mdcdLineStatus.textContent = 'ลากให้ยาวขึ้นอีกนิด';
+            mdcdAngleStatus.textContent = '-';
+          } else {
+            mdcdLineStatus.textContent = 'ลากเส้นแล้ว (' + Math.round(info.len) + ' px)';
+            mdcdAngleStatus.textContent = info.label;
+          }
+        }
+
+        mdcdSvg.addEventListener('pointerdown', (e) => {
+          if (pumpState.answered) return;
+          drawing = true;
+          const pt = getSvgCoords(e);
+          mdcdLine = { hasLine: true, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+          mdcdSvg.setPointerCapture(e.pointerId);
+          updateLineDisplay();
+        });
+
+        mdcdSvg.addEventListener('pointermove', (e) => {
+          if (!drawing || pumpState.answered) return;
+          const pt = getSvgCoords(e);
+          mdcdLine.x2 = pt.x;
+          mdcdLine.y2 = pt.y;
+          updateLineDisplay();
+        });
+
+        mdcdSvg.addEventListener('pointerup', () => { drawing = false; });
+        mdcdSvg.addEventListener('pointercancel', () => { drawing = false; });
+      })();
+
+      document.getElementById('mdcd-clear-btn').addEventListener('click', () => {
+        if (pumpState.answered) return;
+        clearMdcdLine();
+      });
+
+      function toggleRctCutter() {
+        if (pumpState.answered) return;
+        rctCutterAxis = rctCutterAxis === 'horizontal' ? 'vertical' : 'horizontal';
+        renderRctCutter();
+      }
+
+      document.getElementById('rct-rotate-btn').addEventListener('click', toggleRctCutter);
+      rctSvg.addEventListener('click', toggleRctCutter);
+
+      pumpConfirmBtn.addEventListener('click', () => {
+        if (pumpState.answered) return;
+        const sc = activeScenarios[pumpState.index];
+
+        if (sc.type === 'stock') {
+          const idInputs = stockRollsContainer.querySelectorAll('.stock-id-inp');
+          const sizeInputs = stockRollsContainer.querySelectorAll('.stock-size-inp');
+          const weightInputs = stockRollsContainer.querySelectorAll('.stock-weight-inp');
+
+          let allMatch = true;
+          const userSummaries = [];
+          const expectedSummaries = [];
+
+          sc.actualRolls.forEach((act, idx) => {
+            const uId = idInputs[idx].value.trim().toUpperCase();
+            const uSize = Number(sizeInputs[idx].value);
+            const uWeight = Number(weightInputs[idx].value);
+            userSummaries.push(uId + ' (' + uSize + ' มม., ' + uWeight + ' กก.)');
+            expectedSummaries.push(act.id + ' (' + act.size + ' มม., ' + act.weight + ' กก.)');
+
+            if (uId !== act.id.toUpperCase() || uSize !== act.size || uWeight !== act.weight) {
+              allMatch = false;
+            }
+            idInputs[idx].disabled = true;
+            sizeInputs[idx].disabled = true;
+            weightInputs[idx].disabled = true;
+          });
+
+          const flagged = stockFlagCheck.checked;
+          stockFlagCheck.disabled = true;
+          pumpState.answered = true;
+
+          const isCorrect = allMatch && flagged;
+          let pts = 0;
+          if (isCorrect) {
+            pumpState.correctCount += 1;
+            pumpState.streak += 1;
+            if (pumpState.streak > pumpState.maxStreak) pumpState.maxStreak = pumpState.streak;
+            pts = 150 + (pumpState.streak - 1) * 25;
+            pumpState.score += pts;
+          } else {
+            pumpState.streak = 0;
+          }
+
+          document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
+          document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
+
+          stockFeedbackBox.classList.remove('hidden', 'correct', 'wrong');
+          if (isCorrect) {
+            stockFeedbackBox.classList.add('correct');
+            stockFeedbackTitle.textContent = 'ยอดเยี่ยม! ตรวจพบความผิดปกติ แจ้งเตือน และแก้ไขข้อมูล Stock ถูกต้อง +' + pts + ' คะแนน';
+            setMascot('mascot-game', 'cheer', 'สายตาเฉียบคมมากครับ! ข้อมูล Stock ถูกต้องเป๊ะ 🎉');
+          } else if (allMatch && !flagged) {
+            stockFeedbackBox.classList.add('wrong');
+            stockFeedbackTitle.textContent = 'แก้ไขตัวเลขตรงแล้ว แต่ยังไม่ได้ติ๊ก "🚩 แจ้งเตือนข้อมูลผิดพลาดจาก Conveyer"';
+            setMascot('mascot-game', 'encourage', 'เกือบแล้วครับ! อย่าลืมติ๊กแจ้งเตือนก่อนบันทึกด้วยนะ 💪');
+          } else {
+            stockFeedbackBox.classList.add('wrong');
+            stockFeedbackTitle.textContent = 'ข้อมูลที่บันทึกยังไม่ตรงกับม้วนกระดาษจริงบนสายพาน!';
+            setMascot('mascot-game', 'encourage', 'ไม่เป็นไรครับ! ลองเทียบ Tag กับตาชั่งบนสายพานอีกครั้งนะ 💙');
+          }
+          stockFeedbackExp.textContent = sc.explanation;
+
+          pumpState.history.push({
+            type: sc.type,
+            title: sc.title,
+            chemical: sc.chemical,
+            userAction: userSummaries.join(' | ') + (flagged ? ' [แจ้งเตือนแล้ว]' : ' [ไม่ได้แจ้งเตือน]'),
+            expectedAction: expectedSummaries.join(' | ') + ' [แจ้งเตือน + แก้ไขให้ตรง]',
+            isCorrect: isCorrect,
+            explanation: sc.explanation
+          });
+
+          pumpConfirmBtn.classList.add('hidden');
+          pumpNextBtn.classList.remove('hidden');
+          return;
+        }
+
+        if (sc.type === 'rct') {
+          pumpState.answered = true;
+          rctRefLayer.classList.remove('hidden');
+          const isCorrect = rctCutterAxis === sc.expectedAxis;
+          renderRctRingPreview(isCorrect);
+
+          let pts = 0;
+          if (isCorrect) {
+            pumpState.correctCount += 1;
+            pumpState.streak += 1;
+            if (pumpState.streak > pumpState.maxStreak) pumpState.maxStreak = pumpState.streak;
+            pts = 150 + (pumpState.streak - 1) * 25;
+            pumpState.score += pts;
+          } else {
+            pumpState.streak = 0;
+          }
+
+          document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
+          document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
+
+          rctFeedbackBox.classList.remove('hidden', 'correct', 'wrong');
+          if (isCorrect) {
+            rctFeedbackBox.classList.add('correct');
+            rctFeedbackTitle.textContent = 'ถูกต้อง! ตัดแถบตัวอย่าง Ring Crush ด้าน CD แม่นยำ +' + pts + ' คะแนน';
+            setMascot('mascot-game', 'cheer', 'สุดยอดเลยครับ! ตัดแถบขนาน MD เพื่อรับแรงกด CD ถูกต้อง 🎉');
+          } else {
+            rctFeedbackBox.classList.add('wrong');
+            rctFeedbackTitle.textContent = 'ตัดผิดแนว! แนวนี้จะได้ค่า Ring Crush ด้าน MD แทนด้าน CD';
+            setMascot('mascot-game', 'encourage', 'ไม่เป็นไรครับ! จำง่ายๆ ว่าด้านยาว 152.4 มม. ต้องขนานลายเส้นใย MD 💙');
+          }
+          rctFeedbackExp.textContent = sc.explanation;
+
+          const userAxisLabel = rctCutterAxis === 'horizontal' ? 'ตัดแนวนอน (Horizontal)' : 'ตัดแนวตั้ง (Vertical)';
+          const expectedAxisLabel = sc.expectedAxis === 'horizontal' ? 'ตัดแนวนอน (ขนานแนวเส้นใย MD)' : 'ตัดแนวตั้ง (ขนานแนวเส้นใย MD)';
+          pumpState.history.push({
+            type: sc.type,
+            title: sc.title,
+            chemical: sc.chemical,
+            userAction: userAxisLabel,
+            expectedAction: expectedAxisLabel,
+            isCorrect: isCorrect,
+            explanation: sc.explanation
+          });
+
+          pumpConfirmBtn.classList.add('hidden');
+          pumpNextBtn.classList.remove('hidden');
+          return;
+        }
+
+        if (sc.type === 'mdcd') {
+          const info = getMdcdOrientation();
+          if (!mdcdLine.hasLine || !info.valid) {
+            mdcdFeedbackBox.classList.remove('hidden', 'correct');
+            mdcdFeedbackBox.classList.add('wrong');
+            mdcdFeedbackTitle.textContent = 'กรุณาคลิกลากเส้นบนแผ่นกระดาษก่อนกดยืนยัน';
+            mdcdFeedbackExp.textContent = 'คลิกค้างแล้วลากเส้นในแนวที่ต้องการบนแผ่นกระดาษสีเหลือง';
+            return;
+          }
+
+          pumpState.answered = true;
+          mdcdRefLayer.classList.remove('hidden');
+          const isCorrect = info.axis === sc.targetAxis;
+
+          let pts = 0;
+          if (isCorrect) {
+            pumpState.correctCount += 1;
+            pumpState.streak += 1;
+            if (pumpState.streak > pumpState.maxStreak) pumpState.maxStreak = pumpState.streak;
+            pts = 150 + (pumpState.streak - 1) * 25;
+            pumpState.score += pts;
+          } else {
+            pumpState.streak = 0;
+          }
+
+          document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
+          document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
+
+          mdcdFeedbackBox.classList.remove('hidden', 'correct', 'wrong');
+          if (isCorrect) {
+            mdcdFeedbackBox.classList.add('correct');
+            mdcdFeedbackTitle.textContent = 'ถูกต้อง! ขีดเส้นทิศทาง ' + sc.targetName + ' แม่นยำ +' + pts + ' คะแนน';
+            setMascot('mascot-game', 'cheer', 'แม่นยำมากครับ! ระบุทิศทาง ' + sc.targetName + ' ถูกต้อง 🎉');
+          } else {
+            mdcdFeedbackBox.classList.add('wrong');
+            mdcdFeedbackTitle.textContent = 'ยังไม่ถูกต้อง! เส้นที่คุณลากเป็น' + info.label;
+            setMascot('mascot-game', 'encourage', 'ลองสังเกตทิศทางการวิ่งของเครื่องจักรในรูปดูอีกทีนะครับ 💙');
+          }
+          mdcdFeedbackExp.textContent = sc.explanation;
+
+          const expectedLabel = sc.targetAxis === 'horizontal' ? 'แนวนอน (Horizontal)' : 'แนวตั้ง (Vertical)';
+          pumpState.history.push({
+            type: sc.type,
+            title: sc.title,
+            chemical: sc.chemical,
+            userAction: 'ลากเส้น' + info.label,
+            expectedAction: sc.targetName + ' — ' + expectedLabel,
+            isCorrect: isCorrect,
+            explanation: sc.explanation
+          });
+
+          pumpConfirmBtn.classList.add('hidden');
+          pumpNextBtn.classList.remove('hidden');
+          return;
+        }
+
+        if (pumpState.stroke === sc.initialStroke) {
+          pumpFeedbackBox.classList.remove('hidden', 'correct');
+          pumpFeedbackBox.classList.add('wrong');
+          pumpFeedbackTitle.textContent = 'กรุณาหมุนปรับระยะชักปั๊มก่อนกดยืนยัน';
+          pumpFeedbackExp.textContent = 'ลองคลิกลากหน้าปัดหรือกดปุ่มหมุนทวนเข็ม/ตามเข็มนาฬิกา';
+          return;
+        }
+
+        pumpState.answered = true;
+        updatePumpDialUI();
+        const resultVal = getCurrentSimulatedVal();
+        const didDecrease = pumpState.stroke < sc.initialStroke;
+        const didIncrease = pumpState.stroke > sc.initialStroke;
+        const rightDirection = (sc.expectedAction === 'decrease' && didDecrease) ||
+                               (sc.expectedAction === 'increase' && didIncrease);
+        const inTargetRange = resultVal >= sc.targetMin && resultVal <= sc.targetMax;
+
+        let pts = 0;
+        if (rightDirection) {
+          pumpState.correctCount += 1;
+          pumpState.streak += 1;
+          if (pumpState.streak > pumpState.maxStreak) pumpState.maxStreak = pumpState.streak;
+          pts = 100 + (inTargetRange ? 50 : 0) + (pumpState.streak - 1) * 25;
+          pumpState.score += pts;
+        } else {
+          pumpState.streak = 0;
+        }
+
+        document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
+        document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
+
+        pumpFeedbackBox.classList.remove('hidden', 'correct', 'wrong');
+        if (rightDirection && inTargetRange) {
+          pumpFeedbackBox.classList.add('correct');
+          pumpFeedbackTitle.textContent = 'ยอดเยี่ยม! หมุนถูกทิศทางและได้' + sc.metricName + 'เข้าเป้า +' + pts + ' คะแนน';
+          setMascot('mascot-game', 'cheer', 'เป๊ะมากครับ! หมุนถูกทางและเข้าเป้าพอดีเลย 🎉');
+        } else if (rightDirection) {
+          pumpFeedbackBox.classList.add('correct');
+          pumpFeedbackTitle.textContent = 'หมุนถูกทิศทาง! +' + pts + ' คะแนน (สามารถปรับละเอียดเข้าช่วงเป้าหมายได้อีก)';
+          setMascot('mascot-game', 'cheer', 'หมุนถูกทางแล้วครับ! ปรับละเอียดอีกนิดเข้าเป้าแน่นอน ✨');
+        } else {
+          pumpFeedbackBox.classList.add('wrong');
+          pumpFeedbackTitle.textContent = 'หมุนผิดทิศทาง! ทำให้' + sc.metricName + 'ยิ่งห่างจากเกณฑ์';
+          setMascot('mascot-game', 'encourage', 'ไม่เป็นไรนะครับ! ลองดูคำอธิบายแล้วลุยข้อต่อไปกัน 💙');
+        }
+        pumpFeedbackExp.textContent = sc.explanation;
+
+        const dirText = didDecrease
+          ? 'ลดระยะชัก (' + sc.initialStroke + '% → ' + pumpState.stroke + '%)'
+          : 'เพิ่มระยะชัก (' + sc.initialStroke + '% → ' + pumpState.stroke + '%)';
+        const expectedText = sc.expectedAction === 'decrease'
+          ? 'ลดระยะชักปั๊ม (ลด' + sc.chemical + ')'
+          : 'เพิ่มระยะชักปั๊ม (เพิ่ม' + sc.chemical + ')';
+
+        pumpState.history.push({
+          type: sc.type,
+          title: sc.title,
+          chemical: sc.chemical,
+          metricName: sc.metricName,
+          unit: sc.unit,
+          userAction: dirText + ' • ' + sc.metricName + ': ' + resultVal + ' ' + sc.unit,
+          expectedAction: expectedText + ' (เป้าหมาย ' + sc.targetMin + '–' + sc.targetMax + ' ' + sc.unit + ')',
+          isCorrect: rightDirection,
+          explanation: sc.explanation
+        });
+
+        pumpConfirmBtn.classList.add('hidden');
+        pumpNextBtn.classList.remove('hidden');
+      });
+
+      pumpNextBtn.addEventListener('click', () => {
+        if (pumpState.index < activeScenarios.length - 1) {
+          pumpState.index += 1;
+          renderPumpScenario();
+        } else {
+          showResults();
+        }
+      });
+
+      function showResults() {
+        showView('result');
+        const total = activeScenarios.length;
+        const accuracy = total > 0 ? Math.round((pumpState.correctCount / total) * 100) : 0;
+
+        // Save attempt for individual analytics
+        if (currentUser) {
+          const catStats = {};
+          pumpState.history.forEach(item => {
+            const t = item.type || 'other';
+            if (!catStats[t]) catStats[t] = { correct: 0, total: 0 };
+            catStats[t].total += 1;
+            if (item.isCorrect) catStats[t].correct += 1;
+          });
+          attempts.unshift({
+            id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            empId: currentUser.empId,
+            name: currentUser.name,
+            shift: currentUser.shift,
+            timestamp: new Date().toISOString(),
+            score: pumpState.score,
+            correctCount: pumpState.correctCount,
+            totalCount: total,
+            accuracy: accuracy,
+            maxStreak: pumpState.maxStreak,
+            catStats: catStats,
+            history: pumpState.history.slice()
+          });
+          saveAttempts();
+        }
+
+        document.getElementById('result-score').textContent = pumpState.score.toLocaleString('th-TH') + ' คะแนน';
+        document.getElementById('result-subtitle').textContent = 'ผู้เล่น: ' + pumpState.playerName;
+        document.getElementById('stat-correct').textContent = pumpState.correctCount + ' / ' + total;
+        document.getElementById('stat-accuracy').textContent = accuracy + '%';
+        document.getElementById('stat-streak').textContent = pumpState.maxStreak + ' ข้อ';
+
+        const badge = document.getElementById('result-level-badge');
+        badge.className = 'badge';
+        if (accuracy >= 80) {
+          badge.classList.add('badge-success');
+          badge.textContent = 'ระดับความเข้าใจ: ยอดเยี่ยม';
+          setMascot('mascot-result', 'cheer', 'สุดยอดมากครับ! มือโปร QC ตัวจริงเลย 🏆✨');
+        } else if (accuracy >= 50) {
+          badge.classList.add('badge-brand');
+          badge.textContent = 'ระดับความเข้าใจ: ดี';
+          setMascot('mascot-result', 'happy', 'ทำได้ดีเลยครับ! ทบทวนอีกนิดเป๊ะ 100% แน่นอน 💪');
+        } else {
+          badge.classList.add('badge-danger');
+          badge.textContent = 'ระดับความเข้าใจ: ควรทบทวนเพิ่มเติม';
+          setMascot('mascot-result', 'encourage', 'สู้ๆ นะครับ! ลองอ่านเฉลยด้านล่างแล้วเล่นใหม่อีกครั้ง 💙');
+        }
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+        pumpState.history.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = 'review-item';
+
+          const qHeader = document.createElement('div');
+          qHeader.className = 'review-q';
+          qHeader.textContent = (idx + 1) + '. ' + item.title + ' [' + item.chemical + ']';
+
+          const ansDiv = document.createElement('div');
+          ansDiv.className = 'review-ans';
+
+          const userAns = document.createElement('span');
+          userAns.textContent = 'การปรับของคุณ: ' + item.userAction;
+          userAns.style.color = item.isCorrect ? 'var(--success)' : 'var(--danger)';
+          userAns.style.fontWeight = '600';
+
+          const correctAns = document.createElement('span');
+          correctAns.textContent = 'แนวทางที่ถูกต้อง: ' + item.expectedAction;
+
+          ansDiv.appendChild(userAns);
+          ansDiv.appendChild(correctAns);
+
+          if (item.explanation) {
+            const expSpan = document.createElement('span');
+            expSpan.textContent = 'คำอธิบาย: ' + item.explanation;
+            ansDiv.appendChild(expSpan);
+          }
+
+          div.appendChild(qHeader);
+          div.appendChild(ansDiv);
+          reviewList.appendChild(div);
+        });
+      }
+
+      // ==========================================
+      // LOGIN & INDIVIDUAL ANALYTICS
+      // ==========================================
+      const CAT_LABELS = {
+        cobb: 'ค่า Cobb',
+        waterdrop: 'Water Drop',
+        mdcd: 'ขีดเส้น MD/CD',
+        rct: 'Ring Crush (CD)',
+        stock: 'ตรวจ Stock'
+      };
+
+      function updateAuthUI() {
+        if (currentUser) {
+          topbarUserChip.textContent = '👤 ' + currentUser.name + ' (' + currentUser.empId + ')';
+          topbarUserChip.classList.remove('hidden');
+          navLogoutBtn.classList.remove('hidden');
+          startOperatorBadge.textContent = 'ผู้ปฏิบัติงาน: ' + currentUser.name + ' (' + currentUser.empId + ') • ' + currentUser.shift;
+        } else {
+          topbarUserChip.classList.add('hidden');
+          navLogoutBtn.classList.add('hidden');
+        }
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const empId = loginEmpId.value.trim().toUpperCase();
+        const name = loginName.value.trim();
+        const shift = loginShift.value;
+
+        if (!empId || !name) {
+          loginError.textContent = 'กรุณากรอกรหัสพนักงานและชื่อ-นามสกุลให้ครบถ้วน';
+          loginError.classList.remove('hidden');
+          return;
+        }
+
+        loginError.classList.add('hidden');
+        currentUser = { empId: empId, name: name, shift: shift };
+        updateAuthUI();
+        showView('start');
+      });
+
+      navLogoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        updateAuthUI();
+        showView('login');
+      });
+
+      const analyticsKpis = document.getElementById('analytics-kpis');
+      const analyticsEmpFilter = document.getElementById('analytics-emp-filter');
+      const analyticsTableWrap = document.getElementById('analytics-table-wrap');
+      const analyticsDetailPanel = document.getElementById('analytics-detail-panel');
+      const analyticsDetailTitle = document.getElementById('analytics-detail-title');
+      const analyticsDetailList = document.getElementById('analytics-detail-list');
+      const analyticsClearBtn = document.getElementById('analytics-clear-btn');
+      const analyticsClearConfirmBtn = document.getElementById('analytics-clear-confirm-btn');
+
+      function openAnalytics() {
+        analyticsClearConfirmBtn.classList.add('hidden');
+        analyticsClearBtn.classList.remove('hidden');
+        analyticsDetailPanel.classList.add('hidden');
+        renderAnalytics();
+        showView('analytics');
+      }
+
+      function renderAnalytics() {
+        // Populate employee filter
+        const prevFilter = analyticsEmpFilter.value;
+        const empMap = {};
+        attempts.forEach(a => {
+          if (!empMap[a.empId]) {
+            empMap[a.empId] = { empId: a.empId, name: a.name, shift: a.shift };
+          }
+        });
+
+        analyticsEmpFilter.innerHTML = '<option value="all">พนักงานทุกคน</option>';
+        Object.values(empMap).forEach(emp => {
+          const opt = document.createElement('option');
+          opt.value = emp.empId;
+          opt.textContent = emp.empId + ' — ' + emp.name;
+          analyticsEmpFilter.appendChild(opt);
+        });
+        if (prevFilter && (prevFilter === 'all' || empMap[prevFilter])) {
+          analyticsEmpFilter.value = prevFilter;
+        }
+
+        const filterEmp = analyticsEmpFilter.value;
+        const filteredAttempts = filterEmp === 'all' ? attempts : attempts.filter(a => a.empId === filterEmp);
+
+        // Compute KPIs
+        const uniqueEmpCount = Object.keys(empMap).length;
+        const totalRuns = filteredAttempts.length;
+        let totalCorrect = 0;
+        let totalQ = 0;
+        const globalCats = {};
+
+        filteredAttempts.forEach(a => {
+          totalCorrect += a.correctCount;
+          totalQ += a.totalCount;
+          Object.keys(a.catStats || {}).forEach(cat => {
+            if (!globalCats[cat]) globalCats[cat] = { correct: 0, total: 0 };
+            globalCats[cat].correct += a.catStats[cat].correct;
+            globalCats[cat].total += a.catStats[cat].total;
+          });
+        });
+
+        const overallAcc = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) : 0;
+        let weakestCat = '-';
+        let weakestAcc = 101;
+        Object.keys(globalCats).forEach(cat => {
+          const c = globalCats[cat];
+          if (c.total > 0) {
+            const pct = Math.round((c.correct / c.total) * 100);
+            if (pct < weakestAcc) {
+              weakestAcc = pct;
+              weakestCat = (CAT_LABELS[cat] || cat) + ' (' + pct + '%)';
+            }
+          }
+        });
+
+        analyticsKpis.innerHTML =
+          '<div class="kpi-card"><div class="kpi-val">' + uniqueEmpCount + ' คน</div><div class="kpi-lbl">พนักงานที่เข้าทดสอบ</div></div>' +
+          '<div class="kpi-card"><div class="kpi-val">' + totalRuns + ' ครั้ง</div><div class="kpi-lbl">จำนวนครั้งที่บันทึกผล</div></div>' +
+          '<div class="kpi-card"><div class="kpi-val">' + overallAcc + '%</div><div class="kpi-lbl">ความแม่นยำเฉลี่ยรวม</div></div>' +
+          '<div class="kpi-card"><div class="kpi-val" style="font-size: 1.05rem;">' + weakestCat + '</div><div class="kpi-lbl">หมวดที่ควรทบทวนเพิ่มเติม</div></div>';
+
+        if (filteredAttempts.length === 0) {
+          analyticsTableWrap.innerHTML = '<div class="empty-state">ยังไม่มีข้อมูลการทำแบบทดสอบ — ลงชื่อเข้าใช้และเล่นเกมเพื่อเริ่มบันทึกและวิเคราะห์ผลรายบุคคล</div>';
+          return;
+        }
+
+        // Group attempts by employee for summary rows
+        const grouped = {};
+        filteredAttempts.forEach(a => {
+          if (!grouped[a.empId]) {
+            grouped[a.empId] = {
+              empId: a.empId,
+              name: a.name,
+              shift: a.shift,
+              runs: 0,
+              bestScore: 0,
+              correct: 0,
+              total: 0,
+              cats: {},
+              latestAttempt: a
+            };
+          }
+          const g = grouped[a.empId];
+          g.runs += 1;
+          if (a.score > g.bestScore) g.bestScore = a.score;
+          g.correct += a.correctCount;
+          g.total += a.totalCount;
+          Object.keys(a.catStats || {}).forEach(cat => {
+            if (!g.cats[cat]) g.cats[cat] = { correct: 0, total: 0 };
+            g.cats[cat].correct += a.catStats[cat].correct;
+            g.cats[cat].total += a.catStats[cat].total;
+          });
+        });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        const table = document.createElement('table');
+        table.className = 'analytics-table';
+        table.innerHTML = '<thead><tr><th>พนักงาน</th><th>จำนวนครั้ง</th><th>ความแม่นยำเฉลี่ย</th><th>ระดับความเข้าใจรายหมวดทักษะ</th><th>รายละเอียด</th></tr></thead>';
+        const tbody = document.createElement('tbody');
+
+        Object.values(grouped).forEach(g => {
+          const avgAcc = g.total > 0 ? Math.round((g.correct / g.total) * 100) : 0;
+          const tr = document.createElement('tr');
+
+          const tdEmp = document.createElement('td');
+          tdEmp.innerHTML = '<strong>' + g.name + '</strong><br><span style="color:var(--muted);font-size:0.8rem;">' + g.empId + ' • ' + g.shift + '</span>';
+
+          const tdRuns = document.createElement('td');
+          tdRuns.textContent = g.runs + ' ครั้ง';
+
+          const tdAcc = document.createElement('td');
+          const accBadgeClass = avgAcc >= 80 ? 'badge-success' : (avgAcc >= 50 ? 'badge-brand' : 'badge-danger');
+          tdAcc.innerHTML = '<span class="badge ' + accBadgeClass + '">' + avgAcc + '% (' + g.correct + '/' + g.total + ')</span>';
+
+          const tdCats = document.createElement('td');
+          const pills = document.createElement('div');
+          pills.className = 'skill-pills';
+          Object.keys(CAT_LABELS).forEach(cat => {
+            const stat = g.cats[cat];
+            if (!stat || stat.total === 0) return;
+            const pct = Math.round((stat.correct / stat.total) * 100);
+            const cls = pct >= 80 ? 'good' : (pct >= 50 ? 'mid' : 'low');
+            const pill = document.createElement('span');
+            pill.className = 'skill-pill ' + cls;
+            pill.textContent = CAT_LABELS[cat] + ': ' + pct + '%';
+            pills.appendChild(pill);
+          });
+          tdCats.appendChild(pills);
+
+          const tdAct = document.createElement('td');
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'btn btn-secondary btn-sm';
+          viewBtn.textContent = 'ดูคำตอบล่าสุด';
+          viewBtn.addEventListener('click', () => showAttemptDetail(g.latestAttempt));
+          tdAct.appendChild(viewBtn);
+
+          tr.appendChild(tdEmp);
+          tr.appendChild(tdRuns);
+          tr.appendChild(tdAcc);
+          tr.appendChild(tdCats);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        analyticsTableWrap.innerHTML = '';
+        analyticsTableWrap.appendChild(wrap);
+      }
+
+      function showAttemptDetail(attempt) {
+        analyticsDetailPanel.classList.remove('hidden');
+        const dateStr = new Date(attempt.timestamp).toLocaleString('th-TH');
+        analyticsDetailTitle.textContent = 'รายละเอียดคำตอบล่าสุด: ' + attempt.name + ' (' + attempt.empId + ') — ' + dateStr;
+        analyticsDetailList.innerHTML = '';
+
+        attempt.history.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = 'review-item';
+
+          const qHeader = document.createElement('div');
+          qHeader.className = 'review-q';
+          qHeader.textContent = (idx + 1) + '. ' + item.title + ' [' + (CAT_LABELS[item.type] || item.chemical) + ']';
+
+          const ansDiv = document.createElement('div');
+          ansDiv.className = 'review-ans';
+
+          const uSpan = document.createElement('span');
+          uSpan.textContent = 'คำตอบที่ทำ: ' + item.userAction;
+          uSpan.style.color = item.isCorrect ? 'var(--success)' : 'var(--danger)';
+          uSpan.style.fontWeight = '600';
+
+          const eSpan = document.createElement('span');
+          eSpan.textContent = 'เกณฑ์ที่ถูกต้อง: ' + item.expectedAction;
+
+          ansDiv.appendChild(uSpan);
+          ansDiv.appendChild(eSpan);
+          div.appendChild(qHeader);
+          div.appendChild(ansDiv);
+          analyticsDetailList.appendChild(div);
+        });
+      }
+
+      analyticsEmpFilter.addEventListener('change', renderAnalytics);
+      document.getElementById('analytics-detail-close').addEventListener('click', () => {
+        analyticsDetailPanel.classList.add('hidden');
+      });
+
+      analyticsClearBtn.addEventListener('click', () => {
+        analyticsClearBtn.classList.add('hidden');
+        analyticsClearConfirmBtn.classList.remove('hidden');
+      });
+
+      analyticsClearConfirmBtn.addEventListener('click', () => {
+        attempts = [];
+        try { localStorage.removeItem(ATTEMPTS_STORAGE_KEY); } catch (e) {}
+        analyticsClearConfirmBtn.classList.add('hidden');
+        analyticsClearBtn.classList.remove('hidden');
+        analyticsDetailPanel.classList.add('hidden');
+        renderAnalytics();
+      });
+
+      document.getElementById('result-analytics-btn').addEventListener('click', openAnalytics);
+      document.getElementById('analytics-back-btn').addEventListener('click', () => {
+        showView(currentUser ? 'start' : 'login');
+      });
+
+      // ==========================================
+      // RANKING / LEADERBOARD
+      // ==========================================
+      const rankingPodium = document.getElementById('ranking-podium');
+      const rankingTableWrap = document.getElementById('ranking-table-wrap');
+
+      function openRanking() {
+        renderRanking();
+        showView('ranking');
+      }
+
+      function renderRanking() {
+        rankingPodium.innerHTML = '';
+        if (attempts.length === 0) {
+          rankingTableWrap.innerHTML = '<div class="empty-state">ยังไม่มีคะแนนในระบบ Ranking — ลงชื่อเข้าใช้และเล่นเกมให้จบอย่างน้อย 1 รอบเพื่อแสดงอันดับคะแนน</div>';
+          return;
+        }
+
+        // Aggregate best score, average accuracy, max streak, and runs per employee
+        const byEmp = {};
+        attempts.forEach(a => {
+          if (!byEmp[a.empId]) {
+            byEmp[a.empId] = {
+              empId: a.empId,
+              name: a.name,
+              shift: a.shift,
+              bestScore: a.score,
+              maxStreak: a.maxStreak || 0,
+              correct: 0,
+              total: 0,
+              runs: 0
+            };
+          }
+          const e = byEmp[a.empId];
+          if (a.score > e.bestScore) e.bestScore = a.score;
+          if ((a.maxStreak || 0) > e.maxStreak) e.maxStreak = a.maxStreak || 0;
+          e.correct += a.correctCount;
+          e.total += a.totalCount;
+          e.runs += 1;
+        });
+
+        const ranked = Object.values(byEmp).map(e => {
+          e.avgAccuracy = e.total > 0 ? Math.round((e.correct / e.total) * 100) : 0;
+          return e;
+        }).sort((a, b) => {
+          if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
+          if (b.avgAccuracy !== a.avgAccuracy) return b.avgAccuracy - a.avgAccuracy;
+          return b.maxStreak - a.maxStreak;
+        });
+
+        // Top 3 Podium
+        const medals = ['🥇', '🥈', '🥉'];
+        ranked.slice(0, 3).forEach((entry, idx) => {
+          const card = document.createElement('div');
+          card.className = 'podium-card' + (idx === 0 ? ' rank-1' : '');
+
+          const medal = document.createElement('div');
+          medal.className = 'podium-medal';
+          medal.textContent = medals[idx] + ' อันดับ ' + (idx + 1);
+
+          const nameEl = document.createElement('div');
+          nameEl.style.fontWeight = '700';
+          nameEl.textContent = entry.name;
+
+          const subEl = document.createElement('div');
+          subEl.style.fontSize = '0.8rem';
+          subEl.style.color = 'var(--muted)';
+          subEl.textContent = entry.empId + ' • ' + entry.shift;
+
+          const scoreEl = document.createElement('div');
+          scoreEl.className = 'podium-score';
+          scoreEl.textContent = entry.bestScore.toLocaleString('th-TH') + ' คะแนน';
+
+          const accEl = document.createElement('div');
+          accEl.style.fontSize = '0.8rem';
+          accEl.style.color = 'var(--muted)';
+          accEl.textContent = 'แม่นยำเฉลี่ย ' + entry.avgAccuracy + '%';
+
+          card.appendChild(medal);
+          card.appendChild(nameEl);
+          card.appendChild(subEl);
+          card.appendChild(scoreEl);
+          card.appendChild(accEl);
+          rankingPodium.appendChild(card);
+        });
+
+        // Full Ranking Table
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        const table = document.createElement('table');
+        table.className = 'analytics-table';
+        table.innerHTML = '<thead><tr><th>อันดับ</th><th>พนักงาน</th><th style="text-align:right;">คะแนนสูงสุด</th><th style="text-align:right;">ความแม่นยำเฉลี่ย</th><th style="text-align:right;">Streak สูงสุด</th><th style="text-align:right;">จำนวนครั้ง</th></tr></thead>';
+        const tbody = document.createElement('tbody');
+
+        ranked.forEach((entry, idx) => {
+          const tr = document.createElement('tr');
+          const isMe = currentUser && currentUser.empId === entry.empId;
+          if (isMe) tr.className = 'rank-row-me';
+
+          const tdRank = document.createElement('td');
+          tdRank.style.fontWeight = '700';
+          tdRank.textContent = idx < 3 ? (medals[idx] + ' #' + (idx + 1)) : ('#' + (idx + 1));
+
+          const tdEmp = document.createElement('td');
+          tdEmp.innerHTML = '<strong>' + entry.name + '</strong>' +
+            (isMe ? ' <span class="badge badge-brand" style="font-size:0.7rem;padding:2px 7px;">คุณ</span>' : '') +
+            '<br><span style="color:var(--muted);font-size:0.8rem;">' + entry.empId + ' • ' + entry.shift + '</span>';
+
+          const tdScore = document.createElement('td');
+          tdScore.style.textAlign = 'right';
+          tdScore.style.fontWeight = '700';
+          tdScore.style.color = 'var(--brand)';
+          tdScore.textContent = entry.bestScore.toLocaleString('th-TH');
+
+          const tdAcc = document.createElement('td');
+          tdAcc.style.textAlign = 'right';
+          tdAcc.textContent = entry.avgAccuracy + '%';
+
+          const tdStreak = document.createElement('td');
+          tdStreak.style.textAlign = 'right';
+          tdStreak.textContent = entry.maxStreak + ' ข้อ';
+
+          const tdRuns = document.createElement('td');
+          tdRuns.style.textAlign = 'right';
+          tdRuns.textContent = entry.runs + ' ครั้ง';
+
+          tr.appendChild(tdRank);
+          tr.appendChild(tdEmp);
+          tr.appendChild(tdScore);
+          tr.appendChild(tdAcc);
+          tr.appendChild(tdStreak);
+          tr.appendChild(tdRuns);
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        rankingTableWrap.innerHTML = '';
+        rankingTableWrap.appendChild(wrap);
+      }
+
+      document.getElementById('result-ranking-btn').addEventListener('click', openRanking);
+      document.getElementById('ranking-back-btn').addEventListener('click', () => {
+        showView(currentUser ? 'start' : 'login');
+      });
+
+      document.getElementById('start-pump-game-btn').addEventListener('click', startPumpGame);
+      document.getElementById('pump-quit-btn').addEventListener('click', () => showView('start'));
+      document.getElementById('play-again-btn').addEventListener('click', startPumpGame);
+      document.getElementById('result-home-btn').addEventListener('click', () => showView('start'));
+
+      // ==========================================
+      // MOBILE BOTTOM NAV & LINE SHARE MODAL
+      // ==========================================
+      const shareModal = document.getElementById('share-modal');
+      const shareUrlInput = document.getElementById('share-url-input');
+      const shareMsgInput = document.getElementById('share-msg-input');
+      const shareExtCheck = document.getElementById('share-ext-browser-check');
+      const shareUrlError = document.getElementById('share-url-error');
+      const shareCopyStatus = document.getElementById('share-copy-status');
+
+      function openShareModal(includeScore) {
+        shareCopyStatus.classList.add('hidden');
+        shareUrlError.classList.add('hidden');
+        const currentHref = (window.location && window.location.href && window.location.href.indexOf('http') === 0)
+          ? window.location.href
+          : '';
+        if (!shareUrlInput.value && currentHref && currentHref.indexOf('srcdoc') === -1) {
+          shareUrlInput.value = currentHref;
+        }
+        if (includeScore && currentUser) {
+          shareMsgInput.value = 'ฉันได้ ' + pumpState.score.toLocaleString('th-TH') + ' คะแนน ในเกม QC Operate Simulater! มาลองฝึกกันเลย';
+        } else {
+          shareMsgInput.value = 'ชวนมาเล่นเกม QC Operate Simulater ฝึกปฏิบัติงานควบคุมคุณภาพ (QC)';
+        }
+        shareModal.classList.remove('hidden');
+      }
+
+      document.getElementById('share-close-btn').addEventListener('click', () => {
+        shareModal.classList.add('hidden');
+      });
+
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) shareModal.classList.add('hidden');
+      });
+
+      document.getElementById('share-copy-btn').addEventListener('click', () => {
+        let rawUrl = shareUrlInput.value.trim();
+        if (!rawUrl || rawUrl.indexOf('http') !== 0) {
+          shareUrlError.textContent = 'กรุณาวางลิงก์เว็บแอปที่ขึ้นต้นด้วย https:// (จากปุ่ม Publish ด้านบน หรือลิงก์ Google Apps Script)';
+          shareUrlError.classList.remove('hidden');
+          shareCopyStatus.classList.add('hidden');
+          return;
+        }
+        shareUrlError.classList.add('hidden');
+
+        if (shareExtCheck.checked && rawUrl.indexOf('openExternalBrowser=1') === -1) {
+          rawUrl += (rawUrl.indexOf('?') === -1 ? '?' : '&') + 'openExternalBrowser=1';
+        }
+
+        const msg = shareMsgInput.value.trim();
+        const textToCopy = msg ? (msg + '\n' + rawUrl) : rawUrl;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            shareCopyStatus.classList.remove('hidden');
+          }).catch(() => {
+            shareUrlInput.select();
+            shareCopyStatus.classList.remove('hidden');
+          });
+        } else {
+          shareUrlInput.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          shareCopyStatus.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('result-share-btn').addEventListener('click', () => openShareModal(true));
+
+      document.getElementById('mnav-home-btn').addEventListener('click', () => showView(currentUser ? 'start' : 'login'));
+      document.getElementById('mnav-ranking-btn').addEventListener('click', openRanking);
+      document.getElementById('mnav-analytics-btn').addEventListener('click', openAnalytics);
+      document.getElementById('mnav-share-btn').addEventListener('click', () => openShareModal(false));
+
+      setMascot('mascot-start', 'happy', 'สวัสดีครับ! เลือกหมวดแล้วมาฝึก QC ด้วยกันนะ 📄✨');
+      updateAuthUI();
+    })();
+  </script>
+</body>
+</html>
