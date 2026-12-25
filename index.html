@@ -1500,6 +1500,20 @@
     (function () {
       function clean(v) { return String(v || '').replace(/[<>&"']/g, ''); }
 
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyp2YFEIieoBeduvvuo07dE7QthaU-77wGEDM7zVBiq5XhlbnQvOCPb9FsiFoGFBEH4/exec';
+
+      function getGoogleScriptUrl() { return SCRIPT_URL; }
+
+      function sendScoreToGoogleSheets(data) {
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        }).catch(err => console.warn('ส่งคะแนนไม่สำเร็จ', err));
+      }
+
       function syncFromSheet() {
         const url = getGoogleScriptUrl();
         if (!url || url.indexOf('http') !== 0) return Promise.resolve();
@@ -2858,6 +2872,7 @@
             history: pumpState.history.slice()
           });
           saveAttempts();
+          sendScoreToGoogleSheets(attempts[0]);
         }
 
         document.getElementById('result-score').textContent = pumpState.score.toLocaleString('th-TH') + ' คะแนน';
