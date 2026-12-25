@@ -47,7 +47,7 @@
     body {
       margin: 0;
       font-family: var(--font);
-      background: radial-gradient(circle at top left, #dbeafe 0%, #eef2f9 45%, #fef3c7 100%);
+      background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg) 42%, #f8fafc 100%);
       color: var(--ink);
       line-height: 1.6;
       min-height: 100vh;
@@ -162,9 +162,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid transparent;
     }
@@ -202,9 +202,9 @@
     /* Buttons */
     .btn {
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
@@ -251,7 +251,7 @@
 
     .btn-sm {
       padding: 7px 12px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
 
     /* Forms */
@@ -431,7 +431,7 @@
     .dial-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -439,7 +439,7 @@
     .dial-readout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
     }
 
@@ -447,18 +447,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 10px 12px;
       text-align: center;
     }
 
     .readout-label {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
       display: block;
     }
 
     .readout-val {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -466,22 +466,22 @@
     .cobb-panel {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 16px;
     }
 
     .cobb-gauge-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 16px;
     }
 
     .cobb-scale {
       position: relative;
-      height: 14px;
+      height: 16px;
       background: linear-gradient(90deg, #fecdd3 0%, #fde68a 25%, #a7f3d0 45%, #a7f3d0 65%, #fde68a 80%, #fecdd3 100%);
       border-radius: 999px;
-      margin: 10px 0 6px;
+      margin: 14px 0 8px;
       border: 1px solid var(--border);
     }
 
@@ -489,7 +489,7 @@
       position: absolute;
       top: -5px;
       width: 6px;
-      height: 24px;
+      height: 26px;
       background: var(--ink);
       border-radius: 3px;
       transform: translateX(-50%);
@@ -508,7 +508,7 @@
     .cobb-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -516,15 +516,15 @@
       background: var(--brand-soft);
       border: 1px solid #c7d2fe;
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 12px 14px;
+      font-size: 0.85rem;
     }
 
     .feedback-box {
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 14px 16px;
       border: 1px solid transparent;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
     }
 
     .feedback-box.correct {
@@ -541,7 +541,7 @@
 
     .feedback-title {
       font-weight: 700;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       display: block;
     }
 
@@ -549,97 +549,95 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     /* Results Screen */
     .result-hero {
       text-align: center;
-      padding-bottom: 16px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 24px;
     }
 
     .result-score-big {
-      font-size: 2.1rem;
+      font-size: 2.5rem;
       font-weight: 700;
       color: var(--brand);
       line-height: 1.1;
-      margin: 8px 0 4px;
+      margin: 12px 0 6px;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .stat-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 8px;
+      padding: 14px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 1.15rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .stat-lbl {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .review-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .review-item {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: var(--surface);
     }
 
     .review-q {
       font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--ink);
     }
 
     .review-ans {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* MD / CD & RCT Drawing Panel */
+    /* MD / CD Drawing Panel */
     .mdcd-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 24px;
+      margin-bottom: 20px;
     }
 
     @media (min-width: 720px) {
       .mdcd-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 20px;
+        grid-template-columns: 1.2fr 0.8fr;
         align-items: start;
       }
     }
@@ -648,16 +646,16 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .mdcd-svg {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       height: auto;
       border-radius: var(--radius-sm);
       border: 1px solid #cbd5e1;
@@ -672,16 +670,16 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
-      font-size: 0.85rem;
+      padding: 16px;
+      font-size: 0.9rem;
     }
 
     .mdcd-legend {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 6px;
-      font-size: 0.8rem;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -690,20 +688,20 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .stock-roll-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .stock-roll-header {
@@ -711,38 +709,38 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
     }
 
     .stock-fields-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
     }
 
     .stock-field-mini label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .stock-field-mini .input,
     .stock-field-mini .select {
-      padding: 6px 8px;
-      font-size: 0.84rem;
+      padding: 7px 9px;
+      font-size: 0.88rem;
     }
 
     .flag-check-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--warning);
       cursor: pointer;
@@ -750,8 +748,8 @@
 
     /* Login & Analytics */
     .login-card {
-      max-width: 500px;
-      margin: 8px auto;
+      max-width: 520px;
+      margin: 16px auto;
     }
 
     .user-chip {
@@ -761,63 +759,57 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 4px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
     }
 
     .inline-error {
       color: var(--danger);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .kpi-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 14px 16px;
     }
 
     .kpi-val {
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.2;
     }
 
     .kpi-lbl {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .analytics-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       text-align: left;
     }
 
@@ -825,13 +817,13 @@
       background: var(--surface-subtle);
       color: var(--muted);
       font-weight: 600;
-      padding: 9px 10px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .analytics-table td {
-      padding: 10px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -840,16 +832,20 @@
       border-bottom: none;
     }
 
+    .analytics-table tr:hover td {
+      background: #f8fafc;
+    }
+
     .skill-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
     }
 
     .skill-pill {
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       border: 1px solid transparent;
       white-space: nowrap;
@@ -875,26 +871,25 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 36px 20px;
       border: 1px dashed var(--border);
       border-radius: var(--radius-sm);
       color: var(--muted);
-      font-size: 0.88rem;
     }
 
     /* Ranking / Leaderboard */
     .podium-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .podium-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 16px;
       text-align: center;
     }
 
@@ -904,16 +899,16 @@
     }
 
     .podium-medal {
-      font-size: 1.35rem;
+      font-size: 1.6rem;
       line-height: 1.2;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .podium-score {
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--brand);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .rank-row-me td {
@@ -997,66 +992,9 @@
       max-width: 480px;
       background: var(--surface);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 22px 20px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
       border: 1px solid var(--border);
-    }
-
-    /* Mascot Cheer Strip (น้องกระดาษ) */
-    .mascot-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 55%, #fef9c3 100%);
-      border: 1.5px solid #c7d2fe;
-      border-radius: 14px;
-      padding: 8px 12px;
-      margin-bottom: 10px;
-    }
-
-    .mascot-bar.cheer {
-      background: linear-gradient(135deg, #dcfce7 0%, #ecfdf5 60%, #fef9c3 100%);
-      border-color: #86efac;
-    }
-
-    .mascot-bar.encourage {
-      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
-      border-color: #fecdd3;
-    }
-
-    .mascot-svg-wrap {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-    }
-
-    .mascot-bubble {
-      flex: 1;
-      min-width: 0;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .mascot-name {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--brand);
-      display: block;
-      margin-bottom: 1px;
-    }
-
-    @keyframes mascotBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-6px) scale(1.07); }
-      70% { transform: translateY(1px) scale(0.98); }
-    }
-
-    .mascot-animate {
-      animation: mascotBounce 0.55s ease;
     }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
@@ -1116,7 +1054,7 @@
     <!-- START SCREEN -->
     <section id="view-start" class="card hidden">
       <div class="hero-header">
-        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="badge badge-sample">สถานการณ์จำลองตัวอย่าง (Sample Simulation)</span>
           <span id="start-operator-badge" class="badge badge-brand">ผู้ปฏิบัติงาน: -</span>
         </div>
@@ -1159,7 +1097,7 @@
       </div>
     </section>
 
-    <!-- GAMEPLAY SCREEN -->
+    <!-- PUMP DIAL SIMULATOR SCREEN -->
     <section id="view-pump" class="hidden">
       <div class="hud">
         <div class="hud-item">
@@ -1167,43 +1105,46 @@
           <span id="pump-hud-player" class="hud-value">-</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">ข้อที่</span>
-          <span id="pump-hud-progress" class="hud-value">1 / 15</span>
+          <span class="hud-label">สถานการณ์ที่</span>
+          <span id="pump-hud-progress" class="hud-value">1 / 6</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">คะแนน</span>
+          <span class="hud-label">คะแนนรวม</span>
           <span id="pump-hud-score" class="hud-value">0</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">Streak</span>
+          <span class="hud-label">ต่อเนื่อง (Streak)</span>
           <span id="pump-hud-streak" class="hud-value streak">🔥 0</span>
         </div>
       </div>
 
       <div class="card">
         <div class="question-meta">
-          <span class="badge badge-sample">ตัวอย่าง (Sample)</span>
-          <span id="pump-grade-badge" class="badge badge-brand">เกรด: KI</span>
+          <span class="badge badge-sample">สถานการณ์จำลองตัวอย่าง (Sample Simulation)</span>
+          <span id="pump-grade-badge" class="badge badge-brand">เกรดกระดาษ: KI</span>
           <span id="pump-chem-badge" class="badge badge-teal">ปั๊มจ่าย: สาร Sizing</span>
         </div>
 
-        <h2 id="pump-scenario-title" style="margin-bottom: 4px;">-</h2>
-        <p id="pump-scenario-desc" style="margin-bottom: 8px;">-</p>
+        <h2 id="pump-scenario-title" style="margin-bottom: 6px;">-</h2>
+        <p id="pump-scenario-desc" style="margin-bottom: 10px;">-</p>
         <div id="mascot-game"></div>
 
-        <!-- Pump Dial Stage -->
         <div id="pump-sim-grid" class="sim-grid">
+          <!-- Left: Interactive Rotary Dial -->
           <div class="dial-panel">
-            <strong id="dial-panel-title" style="font-size: 0.9rem;">หัวหมุนปรับระยะชัก Diaphragm Pump</strong>
+            <strong id="dial-panel-title" style="font-size: 0.95rem;">หัวหมุนปรับระยะชัก Diaphragm Pump</strong>
             <div class="dial-wrapper" id="dial-wrapper" title="คลิกลากเพื่อหมุนปรับ หรือใช้ปุ่มด้านล่าง">
               <svg class="dial-svg" id="dial-svg" viewBox="0 0 220 220" aria-label="หน้าปัดหมุนปรับ Diaphragm Pump">
                 <circle cx="110" cy="110" r="105" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
                 <circle cx="110" cy="110" r="76" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+                <!-- Tick marks and scale numbers generated via JS -->
                 <g id="dial-ticks"></g>
                 <text x="110" y="201" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">% STROKE</text>
+                <!-- Rotating Knob Group -->
                 <g id="dial-knob" transform="rotate(0 110 110)">
                   <circle cx="110" cy="110" r="50" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
                   <circle cx="110" cy="110" r="40" fill="#334155" />
+                  <!-- Indicator line -->
                   <rect x="106.5" y="61" width="7" height="24" rx="3.5" fill="#f59e0b" />
                   <circle cx="110" cy="110" r="9" fill="#94a3b8" />
                 </g>
@@ -1211,46 +1152,47 @@
             </div>
 
             <div class="dial-controls">
-              <button type="button" id="dial-ccw-btn" class="btn btn-secondary btn-sm">↺ ทวนเข็ม</button>
-              <button type="button" id="dial-cw-btn" class="btn btn-secondary btn-sm">↻ ตามเข็ม</button>
+              <button type="button" id="dial-ccw-btn" class="btn btn-secondary btn-sm">↺ หมุนทวนเข็มนาฬิกา</button>
+              <button type="button" id="dial-cw-btn" class="btn btn-secondary btn-sm">↻ หมุนตามเข็มนาฬิกา</button>
             </div>
 
             <div class="dial-readout">
               <div class="readout-box">
-                <span class="readout-label">ระยะชัก (% Stroke)</span>
+                <span class="readout-label">ระยะชักปั๊ม (% Stroke)</span>
                 <span id="dial-stroke-val" class="readout-val">75%</span>
               </div>
               <div class="readout-box">
                 <span class="readout-label">ทิศทางที่หมุน</span>
-                <span id="dial-dir-val" class="readout-val" style="font-size: 0.88rem;">ยังไม่หมุน</span>
+                <span id="dial-dir-val" class="readout-val" style="font-size: 0.92rem;">ยังไม่หมุน</span>
               </div>
             </div>
           </div>
 
+          <!-- Right: Lab Metric Gauge & Pump Convention -->
           <div class="cobb-panel">
             <div class="cobb-gauge-box">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap;">
-                <strong id="metric-title" style="font-size: 0.9rem;">ค่า Cobb (g/m²)</strong>
-                <span id="metric-target-label" style="font-size: 0.78rem; font-weight: 600; color: var(--success);">เป้าหมาย: 25 – 35 g/m²</span>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                <strong id="metric-title" style="font-size: 0.95rem;">ค่า Cobb (g/m²)</strong>
+                <span id="metric-target-label" style="font-size: 0.82rem; font-weight: 600; color: var(--success);">เป้าหมาย: 25 – 35 g/m²</span>
               </div>
-              <div style="font-size: 1.35rem; font-weight: 700; margin-top: 2px;" id="metric-live-val">18 g/m² (ผลแล็บตั้งต้น)</div>
+              <div style="font-size: 1.6rem; font-weight: 700; margin-top: 4px;" id="metric-live-val">18 g/m² (ผลแล็บตั้งต้น)</div>
               <div class="cobb-scale">
                 <div id="metric-target-band" class="cobb-target-band" style="left: 37.5%; width: 25%;"></div>
                 <div id="metric-marker" class="cobb-marker" style="left: 20%;"></div>
               </div>
               <div class="cobb-labels">
-                <span id="metric-min-label">10 (Cobb ต่ำ)</span>
-                <span id="metric-max-label">50 (Cobb สูง)</span>
+                <span id="metric-min-label">10 (Cobb ต่ำ / กันน้ำสูง)</span>
+                <span id="metric-max-label">50 (Cobb สูง / ซึมน้ำมาก)</span>
               </div>
             </div>
 
             <div class="convention-box">
-              <label for="pump-convention-select" style="display: block; font-weight: 600; margin-bottom: 4px; color: var(--ink);">รุ่นหัวหมุนปั๊ม:</label>
-              <select id="pump-convention-select" class="select" style="font-size: 0.82rem; padding: 6px 8px;">
-                <option value="iwaki">สกรูกลไก (IWAKI AX): ตามเข็ม ↻ ลด % | ทวนเข็ม ↺ เพิ่ม %</option>
-                <option value="dial">หน้าปัด 0→100%: ตามเข็ม ↻ เพิ่ม % | ทวนเข็ม ↺ ลด %</option>
+              <label for="pump-convention-select" style="display: block; font-weight: 600; margin-bottom: 6px; color: var(--ink);">ทิศทางหัวหมุนตามรุ่นปั๊ม:</label>
+              <select id="pump-convention-select" class="select" style="font-size: 0.86rem; padding: 8px 10px;">
+                <option value="iwaki">แบบสกรูกลไก (เช่น IWAKI AX): ตามเข็ม ↻ = ลด % | ทวนเข็ม ↺ = เพิ่ม %</option>
+                <option value="dial">แบบหน้าปัดตัวเลข (0→100%): ตามเข็ม ↻ = เพิ่ม % | ทวนเข็ม ↺ = ลด %</option>
               </select>
-              <div id="convention-hint" style="margin-top: 4px; color: var(--muted); font-size: 0.76rem;"></div>
+              <div id="convention-hint" style="margin-top: 6px; color: var(--muted); font-size: 0.8rem;"></div>
             </div>
 
             <div id="pump-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
@@ -1260,12 +1202,12 @@
           </div>
         </div>
 
-        <!-- MD / CD Drawing Stage -->
+        <!-- MD / CD Interactive Drawing Stage -->
         <div id="mdcd-grid" class="mdcd-grid hidden">
           <div class="paper-stage-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 6px;">
-              <strong style="font-size: 0.88rem;">ลากเส้นบนแผ่นกระดาษ</strong>
-              <button type="button" id="mdcd-clear-btn" class="btn btn-secondary btn-sm">ล้างเส้น</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">คลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง</strong>
+              <button type="button" id="mdcd-clear-btn" class="btn btn-secondary btn-sm">ล้างเส้น / ลากใหม่</button>
             </div>
 
             <svg id="mdcd-svg" class="mdcd-svg" viewBox="0 0 440 300" aria-label="พื้นที่ลากเส้นทิศทาง MD และ CD ของกระดาษ">
@@ -1280,19 +1222,22 @@
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
                 </marker>
               </defs>
+              <!-- Dynamic paper & machine diagram rendered by JS -->
               <g id="mdcd-diagram"></g>
+              <!-- Reference answer line (revealed after confirm) -->
               <g id="mdcd-ref-layer" class="hidden"></g>
+              <!-- User drawn line -->
               <line id="mdcd-user-line" x1="0" y1="0" x2="0" y2="0" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-user)" class="hidden" />
             </svg>
 
-            <div class="dial-readout" style="max-width: 440px;">
+            <div class="dial-readout" style="max-width: 460px;">
               <div class="readout-box">
                 <span class="readout-label">เส้นที่ลาก</span>
-                <span id="mdcd-line-status" class="readout-val" style="font-size: 0.88rem;">ยังไม่ได้ลากเส้น</span>
+                <span id="mdcd-line-status" class="readout-val" style="font-size: 0.95rem;">ยังไม่ได้ลากเส้น</span>
               </div>
               <div class="readout-box">
                 <span class="readout-label">แนวเส้น</span>
-                <span id="mdcd-angle-status" class="readout-val" style="font-size: 0.88rem;">-</span>
+                <span id="mdcd-angle-status" class="readout-val" style="font-size: 0.95rem;">-</span>
               </div>
             </div>
           </div>
@@ -1310,40 +1255,47 @@
           </div>
         </div>
 
-        <!-- Ring Crush Test (CD) Cutting Stage -->
+        <!-- Ring Crush Test (CD) Cutting Simulator Stage -->
         <div id="rct-grid" class="mdcd-grid hidden">
           <div class="paper-stage-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 6px;">
-              <strong style="font-size: 0.88rem;">ดูลายเส้นใยแล้ววางมีดตัด</strong>
-              <button type="button" id="rct-rotate-btn" class="btn btn-secondary btn-sm">🔄 หมุนมีด 90°</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">สังเกตลายเส้นใยบนแผ่นกระดาษ แล้ววางแนวตัดตัวอย่าง</strong>
+              <button type="button" id="rct-rotate-btn" class="btn btn-secondary btn-sm">🔄 หมุนมีดตัด 90°</button>
             </div>
 
             <svg id="rct-svg" class="mdcd-svg" viewBox="0 0 440 300" aria-label="พื้นที่จำลองตัดตัวอย่าง Ring Crush Test ด้าน CD">
+              <!-- Fiber grain paper sheet + cutter strip rendered by JS -->
               <g id="rct-paper-layer"></g>
               <g id="rct-ref-layer" class="hidden"></g>
               <g id="rct-cutter-layer" style="cursor: pointer;"></g>
             </svg>
 
-            <div class="dial-readout" style="max-width: 440px;">
+            <div class="dial-readout" style="max-width: 460px;">
               <div class="readout-box">
-                <span class="readout-label">ขนาดแถบตัด</span>
-                <span class="readout-val" style="font-size: 0.88rem;">12.7 × 152.4 มม.</span>
+                <span class="readout-label">ขนาดแถบตัดมาตรฐาน</span>
+                <span class="readout-val" style="font-size: 0.95rem;">12.7 × 152.4 มม.</span>
               </div>
               <div class="readout-box">
-                <span class="readout-label">แนวมีดตัด</span>
-                <span id="rct-orient-status" class="readout-val" style="font-size: 0.88rem;">แนวนอน</span>
+                <span class="readout-label">แนวที่วางมีดตัด</span>
+                <span id="rct-orient-status" class="readout-val" style="font-size: 0.95rem;">แนวนอน (Horizontal)</span>
               </div>
             </div>
           </div>
 
           <div class="cobb-panel">
-            <div class="mdcd-info-box" style="padding: 10px 12px; font-size: 0.82rem;">
-              <strong>Ring Crush (CD):</strong> แถบยาว 152.4 มม. ม้วนเป็นวงแหวนรับแรงกดแนวดิ่ง (12.7 มม.) — กดปุ่ม <strong>🔄 หมุนมีด 90°</strong> หรือแตะกระดาษ
+            <div class="mdcd-info-box">
+              <strong style="font-size: 0.95rem;">หลักการตัดตัวอย่าง Ring Crush Test (CD)</strong>
+              <div class="mdcd-legend">
+                <div>• <strong>ขนาดชิ้นทดสอบ:</strong> แถบยาว 152.4 มม. × กว้าง (สูง) 12.7 มม. นำมาม้วนเป็นวงแหวนใส่ใน Holder</div>
+                <div>• <strong>ทิศทางแรงกด:</strong> เครื่องจะกดทับจากด้านบนลงล่าง (ตามแนวความสูง 12.7 มม. ของวงแหวน)</div>
+                <div>• <strong>เป้าหมาย:</strong> ต้องการวัดแรงกดด้าน <strong>CD</strong> — คลิกบนกระดาษหรือกดปุ่ม <strong>🔄 หมุนมีดตัด 90°</strong> เพื่อเลือกแนวตัด</div>
+              </div>
             </div>
 
+            <!-- Visual Ring Crush Cylinder Preview (revealed after confirm) -->
             <div id="rct-ring-preview" class="mdcd-info-box hidden" style="text-align: center;">
-              <strong style="font-size: 0.86rem; display: block; margin-bottom: 4px;">จำลองการม้วนวงแหวนเข้าเครื่อง Ring Crush</strong>
-              <svg id="rct-ring-svg" viewBox="0 0 220 120" style="width: 100%; max-width: 200px; height: auto;"></svg>
+              <strong style="font-size: 0.9rem; display: block; margin-bottom: 6px;">จำลองการม้วนวงแหวนเข้าเครื่อง Ring Crush</strong>
+              <svg id="rct-ring-svg" viewBox="0 0 220 120" style="width: 100%; max-width: 220px; height: auto;"></svg>
             </div>
 
             <div id="rct-feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
@@ -1356,28 +1308,32 @@
         <!-- Stock & Conveyer Inspection Stage -->
         <div id="stock-grid" class="mdcd-grid hidden">
           <div class="paper-stage-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 6px;">
-              <strong style="font-size: 0.88rem;">ม้วนกระดาษจริงบน Conveyer</strong>
-              <span class="badge badge-brand">เทียบกับข้อมูลบันทึก</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.95rem;">สภาพม้วนกระดาษจริงบนสายพาน Conveyer</strong>
+              <span class="badge badge-brand">ตรวจเทียบกับข้อมูลที่จะบันทึก</span>
             </div>
 
-            <svg id="stock-svg" class="mdcd-svg" viewBox="0 0 440 265" style="cursor: default;" aria-label="ภาพจำลองม้วนกระดาษบนสายพาน Conveyer">
+            <svg id="stock-svg" class="mdcd-svg" viewBox="0 0 440 280" style="cursor: default;" aria-label="ภาพจำลองม้วนกระดาษบนสายพาน Conveyer">
               <g id="stock-conveyer-layer"></g>
             </svg>
+
+            <div class="mdcd-info-box" style="width: 100%; font-size: 0.84rem;">
+              <strong>สิ่งที่ต้องสังเกต:</strong> ตรวจดูขนาดม้วน (ม้วนใหญ่ / ม้วนเล็ก), ป้าย Tag จริงบนม้วน, หน้ากว้าง (Size) และน้ำหนักชั่งจริงบนสายพาน ว่าตรงกับข้อมูลที่ระบบ Conveyer ส่งมาหรือไม่
+            </div>
           </div>
 
           <div class="cobb-panel">
             <div class="stock-form-box">
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-                <strong style="font-size: 0.88rem;">ข้อมูลจาก Conveyer เพื่อบันทึก Stock</strong>
+                <strong style="font-size: 0.95rem;">ข้อมูลที่ส่งจาก Conveyer เพื่อบันทึก Stock</strong>
                 <button type="button" id="stock-swap-btn" class="btn btn-secondary btn-sm hidden">⇄ สลับน้ำหนัก 2 ม้วน</button>
               </div>
 
-              <div id="stock-rolls-container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              <div id="stock-rolls-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
               <label class="flag-check-row">
-                <input type="checkbox" id="stock-flag-check" style="width: 17px; height: 17px; accent-color: var(--warning); cursor: pointer;">
-                <span>🚩 แจ้งเตือน: พบข้อมูล Conveyer ผิดพลาด (แก้ไขแล้ว)</span>
+                <input type="checkbox" id="stock-flag-check" style="width: 18px; height: 18px; accent-color: var(--warning); cursor: pointer;">
+                <span>🚩 แจ้งเตือน: พบข้อมูลจาก Conveyer ผิดพลาด / ไม่ตรงกับม้วนจริง (แก้ไขให้ถูกต้องแล้ว)</span>
               </label>
             </div>
 
@@ -1390,9 +1346,9 @@
 
         <div class="game-footer">
           <button type="button" id="pump-quit-btn" class="btn btn-secondary btn-sm">กลับหน้าแรก</button>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" id="pump-confirm-btn" class="btn btn-primary">ยืนยันคำตอบ</button>
-            <button type="button" id="pump-next-btn" class="btn btn-primary hidden">ข้อถัดไป</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="pump-confirm-btn" class="btn btn-primary">ยืนยันการหมุนปรับปั๊ม</button>
+            <button type="button" id="pump-next-btn" class="btn btn-primary hidden">สถานการณ์ถัดไป</button>
           </div>
         </div>
       </div>
@@ -1401,7 +1357,7 @@
     <!-- RESULT SCREEN -->
     <section id="view-result" class="card hidden">
       <div class="result-hero">
-        <span id="result-level-badge" class="badge badge-brand">สรุปผลการฝึก</span>
+        <span id="result-level-badge" class="badge badge-brand">สรุปผลการฝึกปรับปั๊ม</span>
         <div id="result-score" class="result-score-big">0 คะแนน</div>
         <p id="result-subtitle" style="margin-bottom: 0;">ผู้เล่น: -</p>
       </div>
@@ -1411,7 +1367,7 @@
       <div class="stats-grid">
         <div class="stat-card">
           <div id="stat-correct" class="stat-val">0 / 0</div>
-          <div class="stat-lbl">ตอบถูก</div>
+          <div class="stat-lbl">หมุนถูกทิศทาง</div>
         </div>
         <div class="stat-card">
           <div id="stat-accuracy" class="stat-val">0%</div>
@@ -1419,50 +1375,39 @@
         </div>
         <div class="stat-card">
           <div id="stat-streak" class="stat-val">0</div>
-          <div class="stat-lbl">Streak สูงสุด</div>
+          <div class="stat-lbl">ตอบถูกต่อเนื่องสูงสุด</div>
         </div>
       </div>
 
-      <h2>ทบทวนคำตอบ</h2>
+      <h2>ทบทวนสถานการณ์และคำอธิบาย</h2>
       <div id="review-list" class="review-list"></div>
 
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <button type="button" id="play-again-btn" class="btn btn-primary">เล่นอีกครั้ง</button>
-        <button type="button" id="result-share-btn" class="btn btn-line">📤 แชร์คะแนน</button>
-        <button type="button" id="result-ranking-btn" class="btn btn-secondary">🏆 Ranking</button>
-        <button type="button" id="result-analytics-btn" class="btn btn-secondary">📊 วิเคราะห์ผล</button>
-        <button type="button" id="result-home-btn" class="btn btn-secondary">หน้าแรก</button>
+        <button type="button" id="result-share-btn" class="btn btn-line">📤 แชร์คะแนนผ่าน LINE</button>
+        <button type="button" id="result-ranking-btn" class="btn btn-secondary">🏆 ดูอันดับ Ranking</button>
+        <button type="button" id="result-analytics-btn" class="btn btn-secondary">📊 ดูวิเคราะห์ผลรายบุคคล</button>
+        <button type="button" id="result-home-btn" class="btn btn-secondary">กลับหน้าแรก</button>
       </div>
     </section>
 
     <!-- ANALYTICS SCREEN -->
     <section id="view-analytics" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
         <div>
-          <h1 style="margin-bottom: 2px;">วิเคราะห์ความเข้าใจรายบุคคล</h1>
-          <p style="margin-bottom: 0;">สรุปผลการทดสอบแยกตามพนักงานและหมวดทักษะ QC</p>
+          <h1 style="margin-bottom: 4px;">วิเคราะห์ความเข้าใจในการทำงานรายบุคคล</h1>
+          <p style="margin-bottom: 0;">สรุปผลการทดสอบแยกตามพนักงานและหมวดทักษะ QC (บันทึกข้อมูลบนเบราว์เซอร์เครื่องนี้)</p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" id="analytics-clear-btn" class="btn btn-secondary btn-sm" style="color: var(--danger);">ล้างประวัติ</button>
-          <button type="button" id="analytics-clear-confirm-btn" class="btn btn-primary btn-sm hidden" style="background: var(--danger);">ยืนยันลบ</button>
-          <button type="button" id="analytics-back-btn" class="btn btn-primary btn-sm">กลับไปเล่น</button>
+          <button type="button" id="analytics-clear-btn" class="btn btn-secondary btn-sm" style="color: var(--danger);">ล้างประวัติทั้งหมด</button>
+          <button type="button" id="analytics-clear-confirm-btn" class="btn btn-primary btn-sm hidden" style="background: var(--danger);">ยืนยันลบประวัติ</button>
+          <button type="button" id="analytics-back-btn" class="btn btn-primary btn-sm">กลับไปเล่นเกม</button>
         </div>
       </div>
 
       <div id="analytics-kpis" class="kpi-grid"></div>
 
-      <div class="stock-form-box" style="margin-bottom: 14px; padding: 10px 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-          <strong style="font-size: 0.84rem;">📊 เชื่อมต่อ Google Sheets (Apps Script Web App)</strong>
-          <span id="gsheet-status-badge" class="badge badge-sample">ยังไม่ระบุ URL (เก็บเฉพาะในเครื่อง)</span>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="url" id="gsheet-url-input" class="input" style="flex: 1; min-width: 190px; font-size: 0.82rem;" placeholder="วาง URL: about:invalid#zPythonSafez">
-          <button type="button" id="gsheet-save-btn" class="btn btn-primary btn-sm">บันทึก URL</button>
-        </div>
-      </div>
-
-      <div class="field" style="max-width: 300px;">
+      <div class="field" style="max-width: 320px;">
         <label for="analytics-emp-filter">กรองดูเฉพาะพนักงาน</label>
         <select id="analytics-emp-filter" class="select">
           <option value="all">พนักงานทุกคน</option>
@@ -1472,10 +1417,10 @@
       <h2>ตารางวิเคราะห์ทักษะรายบุคคล</h2>
       <div id="analytics-table-wrap"></div>
 
-      <div id="analytics-detail-panel" class="hidden" style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+      <div id="analytics-detail-panel" class="hidden" style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
           <h2 id="analytics-detail-title" style="margin-bottom: 0;">รายละเอียดคำตอบ</h2>
-          <button type="button" id="analytics-detail-close" class="btn btn-secondary btn-sm">ปิด</button>
+          <button type="button" id="analytics-detail-close" class="btn btn-secondary btn-sm">ปิดรายละเอียด</button>
         </div>
         <div id="analytics-detail-list" class="review-list"></div>
       </div>
@@ -1483,12 +1428,12 @@
 
     <!-- RANKING / LEADERBOARD SCREEN -->
     <section id="view-ranking" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
         <div>
-          <h1 style="margin-bottom: 2px;">🏆 อันดับคะแนน (Ranking)</h1>
-          <p style="margin-bottom: 0;">จัดอันดับผู้ปฏิบัติงานตามคะแนนสูงสุดที่ทำได้</p>
+          <h1 style="margin-bottom: 4px;">🏆 อันดับคะแนน (Ranking)</h1>
+          <p style="margin-bottom: 0;">จัดอันดับผู้ปฏิบัติงานตามคะแนนสูงสุดที่ทำได้ใน QC Operate Simulater (อ้างอิงจากผลการเล่นจริงบนเครื่องนี้)</p>
         </div>
-        <button type="button" id="ranking-back-btn" class="btn btn-primary btn-sm">กลับไปเล่น</button>
+        <button type="button" id="ranking-back-btn" class="btn btn-primary btn-sm">กลับไปเล่นเกม</button>
       </div>
 
       <div id="ranking-podium" class="podium-grid"></div>
@@ -1498,8 +1443,8 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="เมนูหลัก">
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="เมนูมือถือ">
     <button type="button" id="mnav-home-btn" class="bottom-nav-btn active">
       <span class="bottom-nav-icon">🏠</span>
       <span>หน้าแรก</span>
@@ -1522,10 +1467,10 @@
   <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
     <div class="modal-sheet">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h2 id="share-modal-title" style="margin: 0; font-size: 1.1rem;">📤 คัดลอกลิงก์แชร์เข้ากลุ่ม LINE</h2>
+        <h2 id="share-modal-title" style="margin: 0; font-size: 1.12rem;">📤 คัดลอกลิงก์แชร์เข้ากลุ่ม LINE</h2>
         <button type="button" id="share-close-btn" class="btn btn-secondary btn-sm">ปิด</button>
       </div>
-      <p style="font-size: 0.82rem; margin-bottom: 10px;">วางลิงก์เกมของคุณ (เช่น ลิงก์ GitHub Pages) แล้วกดคัดลอกไปวางในกลุ่ม LINE</p>
+      <p style="font-size: 0.84rem; margin-bottom: 12px;">วางลิงก์จากปุ่ม <strong>Publish (แชร์)</strong> ด้านบน หรือลิงก์เว็บแอปที่เปิดสิทธิ์ <strong>ทุกคน (Anyone)</strong> แล้วกดคัดลอกไปวางในกลุ่ม LINE ได้เลย</p>
 
       <div class="field">
         <label for="share-url-input">ลิงก์เข้าเล่นเกม *</label>
@@ -1537,13 +1482,13 @@
         <input type="text" id="share-msg-input" class="input" maxlength="180">
       </div>
 
-      <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: var(--ink); margin-bottom: 10px; cursor: pointer;">
+      <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; color: var(--ink); margin-bottom: 12px; cursor: pointer;">
         <input type="checkbox" id="share-ext-browser-check" checked style="margin-top: 2px; width: 16px; height: 16px; accent-color: var(--line-green);">
-        <span>เติม <code>?openExternalBrowser=1</code> ท้ายลิงก์ เพื่อเปิดผ่าน Chrome / Safari อัตโนมัติเมื่อกดจาก LINE</span>
+        <span>เติม <code>?openExternalBrowser=1</code> ท้ายลิงก์ เพื่อบังคับเปิดใน Chrome / Safari แทนเบราว์เซอร์ใน LINE (แก้ปัญหาเปิดแล้วหน้าจอขาว/เปล่า)</span>
       </label>
 
       <div id="share-url-error" class="inline-error hidden" style="margin-bottom: 8px;"></div>
-      <div id="share-copy-status" style="font-size: 0.82rem; color: var(--success); font-weight: 600; margin-bottom: 10px;" class="hidden">✓ คัดลอกลิงก์และข้อความเรียบร้อยแล้ว!</div>
+      <div id="share-copy-status" style="font-size: 0.84rem; color: var(--success); font-weight: 600; margin-bottom: 10px;" class="hidden">✓ คัดลอกลิงก์และข้อความเรียบร้อยแล้ว! นำไปวางส่งในกลุ่ม LINE ได้เลย</div>
 
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <button type="button" id="share-copy-btn" class="btn btn-line" style="flex: 1;">📋 คัดลอกลิงก์ + ข้อความส่ง LINE</button>
@@ -1553,32 +1498,30 @@
 
   <script>
     (function () {
-      // ==========================================
-      // GOOGLE SHEETS (APPS SCRIPT WEB APP) CONFIG
-      // ==========================================
-      // วาง URL Web App จาก Google Apps Script ที่นี่ หรือตั้งค่าผ่านหน้า "วิเคราะห์ผล"
-      const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyp2YFEIieoBeduvvuo07dE7QthaU-77wGEDM7zVBiq5XhlbnQvOCPb9FsiFoGFBEH4/exec';
-      const GSHEET_URL_KEY = 'qc_sim_gsheet_url_v1';
+      function clean(v) { return String(v || '').replace(/[<>&"']/g, ''); }
 
-      function getGoogleScriptUrl() {
-        try {
-          const saved = localStorage.getItem(GSHEET_URL_KEY);
-          if (saved && saved.trim()) return saved.trim();
-        } catch (e) {}
-        return DEFAULT_GOOGLE_SCRIPT_URL;
-      }
-
-      function sendScoreToGoogleSheets(attemptData) {
-        const scriptUrl = getGoogleScriptUrl();
-        if (!scriptUrl || scriptUrl.indexOf('http') !== 0) return;
-        try {
-          fetch(scriptUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(attemptData)
-          }).catch(function () {});
-        } catch (e) {}
+      function syncFromSheet() {
+        const url = getGoogleScriptUrl();
+        if (!url || url.indexOf('http') !== 0) return Promise.resolve();
+        return fetch(url)
+          .then(r => r.json())
+          .then(list => {
+            if (!Array.isArray(list)) return;
+            const remote = list.map(a => Object.assign(a, {
+              empId: clean(a.empId), name: clean(a.name), shift: clean(a.shift),
+              history: a.history || [], catStats: a.catStats || {},
+              correctCount: a.correctCount || 0, totalCount: a.totalCount || 0,
+              remote: true
+            }));
+            const pending = attempts.filter(l => !l.remote && !remote.some(r =>
+              (r.id && r.id === l.id) ||
+              (r.empId === l.empId && r.score === l.score &&
+               Math.abs(new Date(r.timestamp) - new Date(l.timestamp)) < 60000)
+            ));
+            attempts = remote.concat(pending)
+              .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          })
+          .catch(err => console.warn('ดึงข้อมูลจาก Sheet ไม่สำเร็จ', err));
       }
 
       const ALL_SCENARIOS = [
@@ -1591,17 +1534,18 @@
           unit: 'g/m²',
           scaleMin: 10,
           scaleMax: 50,
-          minLabel: '10 (Cobb ต่ำ)',
-          maxLabel: '50 (Cobb สูง)',
-          title: 'ผลิตกระดาษ KI แล้วค่า Cobb ต่ำกว่าเกณฑ์',
-          desc: 'ผลแล็บค่า Cobb 18 g/m² (เป้าหมาย 25–35 g/m²) จงหมุนปรับปั๊มสาร Sizing',
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีผลิตกระดาษ KI แล้วค่า Cobb ต่ำกว่าเกณฑ์',
+          desc: 'ผลทดสอบจากห้องแล็บพบว่าค่า Cobb อยู่ที่ 18 g/m² (เป้าหมาย 25–35 g/m²) แสดงว่ากระดาษดูดซึมน้ำน้อยเกินไป / จ่ายสาร Sizing มากเกินไป จงหมุนปรับหัวปรับระยะชัก Diaphragm Pump จ่ายสาร Sizing เพื่อดึงค่า Cobb เข้าสู่เกณฑ์',
           initialStroke: 75,
           initialVal: 18,
           targetMin: 25,
           targetMax: 35,
+          // -1% stroke -> +0.5 g/m² Cobb
           valPerStroke: -0.5,
           expectedAction: 'decrease',
-          explanation: 'ค่า Cobb ต่ำแปลว่าสาร Sizing มากเกินไป ต้อง "ลดระยะชักปั๊มสาร Sizing" (IWAKI AX: ตามเข็ม ↻ | หน้าปัด 0→100%: ทวนเข็ม ↺)'
+          explanation: 'เมื่อค่า Cobb ต่ำกว่าเกณฑ์ แปลว่ามีสาร Sizing มากเกินไป ต้อง "ลดระยะชักปั๊มสาร Sizing" เพื่อลดการจ่ายสาร (สำหรับปั๊มสกรูกลไกเช่น IWAKI AX คือหมุนตามเข็มนาฬิกา ↻; สำหรับหน้าปัด 0→100% คือหมุนทวนเข็มนาฬิกา ↺)'
         },
         {
           type: 'cobb',
@@ -1611,17 +1555,17 @@
           unit: 'g/m²',
           scaleMin: 10,
           scaleMax: 50,
-          minLabel: '10 (Cobb ต่ำ)',
-          maxLabel: '50 (Cobb สูง)',
-          title: 'ค่า Cobb สูงเกินเกณฑ์ (กระดาษซึมน้ำมาก)',
-          desc: 'ผลแล็บค่า Cobb 44 g/m² (เป้าหมาย 25–35 g/m²) จงหมุนปรับปั๊มสาร Sizing',
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีค่า Cobb สูงเกินเกณฑ์ (กระดาษซึมน้ำมาก)',
+          desc: 'ผลทดสอบพบค่า Cobb อยู่ที่ 44 g/m² (เป้าหมาย 25–35 g/m²) กระดาษดูดซึมน้ำมากเกินไปเพราะสาร Sizing ไม่พอ จงหมุนปรับ Diaphragm Pump เพื่อเพิ่มการจ่ายสาร Sizing',
           initialStroke: 35,
           initialVal: 44,
           targetMin: 25,
           targetMax: 35,
           valPerStroke: -0.5,
           expectedAction: 'increase',
-          explanation: 'ค่า Cobb สูงแปลว่าสาร Sizing น้อยเกินไป ต้อง "เพิ่มระยะชักปั๊มสาร Sizing" (IWAKI AX: ทวนเข็ม ↺ | หน้าปัด 0→100%: ตามเข็ม ↻)'
+          explanation: 'เมื่อค่า Cobb สูงเกินเกณฑ์ แปลว่าสาร Sizing น้อยเกินไป ต้อง "เพิ่มระยะชักปั๊มสาร Sizing" เพื่อจ่ายสารมากขึ้น (สำหรับปั๊ม IWAKI AX คือหมุนทวนเข็มนาฬิกา ↺; สำหรับหน้าปัด 0→100% คือหมุนตามเข็มนาฬิกา ↻)'
         },
         {
           type: 'cobb',
@@ -1631,17 +1575,17 @@
           unit: 'g/m²',
           scaleMin: 10,
           scaleMax: 50,
-          minLabel: '10 (Cobb ต่ำ)',
-          maxLabel: '50 (Cobb สูง)',
-          title: 'ค่า Cobb ต่ำมากหลังเปลี่ยนม้วนเยื่อ',
-          desc: 'ค่า Cobb 14 g/m² (เป้าหมาย 24–32 g/m²) จากระยะชักเดิม 80% จงหมุนปรับลดสาร Sizing',
+          minLabel: '10 (Cobb ต่ำ / กันน้ำสูง)',
+          maxLabel: '50 (Cobb สูง / ซึมน้ำมาก)',
+          title: 'กรณีค่า Cobb ต่ำมากหลังเปลี่ยนม้วนเยื่อ',
+          desc: 'ค่า Cobb ลดลงไปอยู่ที่ 14 g/m² (เป้าหมาย 24–32 g/m²) จากระยะชักปั๊มสาร Sizing เดิม 80% จงหมุนปรับลดการจ่ายสาร Sizing ให้ค่า Cobb กลับมาอยู่ในช่วงเป้าหมาย',
           initialStroke: 80,
           initialVal: 14,
           targetMin: 24,
           targetMax: 32,
           valPerStroke: -0.5,
           expectedAction: 'decrease',
-          explanation: 'ลดระยะชักปั๊มจาก 80% ลงมาประมาณ 50–60% เพื่อลดสาร Sizing และดึงค่า Cobb เข้าช่วง 24–32 g/m²'
+          explanation: 'ลดระยะชักปั๊มจาก 80% ลงมาประมาณ 50–60% จะช่วยลดปริมาณสาร Sizing และดึงค่า Cobb ขึ้นมาอยู่ในช่วง 24–32 g/m²'
         },
 
         // --- WATER DROP SCENARIOS (Alum / สารส้ม Pump) ---
@@ -1653,17 +1597,18 @@
           unit: 'วินาที',
           scaleMin: 0,
           scaleMax: 120,
-          minLabel: '0 วิ (ซึมเร็ว)',
-          maxLabel: '120 วิ (ซึมช้า)',
-          title: 'ค่า Water Drop ต่ำ (หยดน้ำซึมเร็วเกินเกณฑ์)',
-          desc: 'Water Drop 15 วินาที (เป้าหมาย 45–70 วินาที) จงหมุนปรับปั๊มสารส้ม (Alum)',
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีค่า Water Drop ต่ำ (หยดน้ำซึมเร็วเกินเกณฑ์)',
+          desc: 'ผลทดสอบ Water Drop อยู่ที่ 15 วินาที (เป้าหมาย 45–70 วินาที) หยดน้ำซึมลงเนื้อกระดาษเร็วเกินไป เนื่องจากสารส้ม (Alum) ไม่เพียงพอต่อการช่วยจับเกาะ/ปรับ pH จงหมุนปรับ Diaphragm Pump จ่ายสารส้ม',
           initialStroke: 30,
           initialVal: 15,
           targetMin: 45,
           targetMax: 70,
+          // +1% stroke of Alum -> +1.5 sec Water Drop
           valPerStroke: 1.5,
           expectedAction: 'increase',
-          explanation: 'Water Drop ต่ำ (ซึมเร็ว) ต้อง "เพิ่มระยะชักปั๊มสารส้ม (Alum)" เพื่อช่วยตรึงสารกันซึมให้น้ำซึมช้าลงเข้าช่วง 45–70 วินาที'
+          explanation: 'เมื่อค่า Water Drop ต่ำ (น้ำซึมเร็ว) ต้อง "เพิ่มระยะชักปั๊มสารส้ม (Alum)" เพื่อให้สารส้มช่วยตรึงสารกันซึมและปรับสภาพเยื่อ ทำให้หยดน้ำอยู่บนผิวกระดาษได้นานขึ้นเข้าช่วง 45–70 วินาที'
         },
         {
           type: 'waterdrop',
@@ -1673,17 +1618,17 @@
           unit: 'วินาที',
           scaleMin: 0,
           scaleMax: 120,
-          minLabel: '0 วิ (ซึมเร็ว)',
-          maxLabel: '120 วิ (ซึมช้า)',
-          title: 'ค่า Water Drop สูงเกินเกณฑ์ (หยดน้ำซึมช้าเกินไป)',
-          desc: 'Water Drop 105 วินาที (เป้าหมาย 45–70 วินาที) จงหมุนปรับปั๊มสารส้ม (Alum)',
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีค่า Water Drop สูงเกินเกณฑ์ (หยดน้ำซึมช้าเกินไป)',
+          desc: 'ผลทดสอบ Water Drop อยู่ที่ 105 วินาที (เป้าหมาย 45–70 วินาที) กระดาษต้านน้ำมากเกินไปจากปริมาณสารส้ม (Alum) ที่จ่ายสูงเกิน จงหมุนปรับลดระยะชัก Diaphragm Pump จ่ายสารส้ม',
           initialStroke: 80,
           initialVal: 105,
           targetMin: 45,
           targetMax: 70,
           valPerStroke: 1.5,
           expectedAction: 'decrease',
-          explanation: 'Water Drop สูงเกินเกณฑ์ ต้อง "ลดระยะชักปั๊มสารส้ม (Alum)" ให้ค่า Water Drop ลดลงเข้าช่วง 45–70 วินาที'
+          explanation: 'เมื่อค่า Water Drop สูงเกินเกณฑ์ (น้ำซึมช้าเกินไป) ต้อง "ลดระยะชักปั๊มสารส้ม (Alum)" เพื่อลดปริมาณสารส้ม ให้ค่า Water Drop ลดลงเข้าช่วงเป้าหมาย 45–70 วินาที'
         },
         {
           type: 'waterdrop',
@@ -1693,17 +1638,17 @@
           unit: 'วินาที',
           scaleMin: 0,
           scaleMax: 120,
-          minLabel: '0 วิ (ซึมเร็ว)',
-          maxLabel: '120 วิ (ซึมช้า)',
-          title: 'ปรับละเอียดค่า Water Drop ต่ำเล็กน้อย',
-          desc: 'Water Drop 30 วินาที (เป้าหมาย 50–75 วินาที) ระยะชักเดิม 45% จงปรับปั๊มสารส้ม',
+          minLabel: '0 วิ (ซึมเร็ว / สารส้มน้อย)',
+          maxLabel: '120 วิ (ซึมช้า / สารส้มมาก)',
+          title: 'กรณีปรับละเอียดค่า Water Drop ต่ำเล็กน้อย',
+          desc: 'ค่า Water Drop ปัจจุบันอยู่ที่ 30 วินาที (เป้าหมาย 50–75 วินาที) จากระยะชักปั๊มสารส้มเดิม 45% จงหมุนปรับปั๊มสารส้มให้ได้ค่า Water Drop เข้าช่วงเป้าหมาย',
           initialStroke: 45,
           initialVal: 30,
           targetMin: 50,
           targetMax: 75,
           valPerStroke: 1.5,
           expectedAction: 'increase',
-          explanation: 'เพิ่มระยะชักปั๊มสารส้มจาก 45% ขึ้นมาประมาณ 60–70% เพื่อดึงค่า Water Drop เข้าช่วง 50–75 วินาที'
+          explanation: 'เพิ่มระยะชักปั๊มสารส้มจาก 45% ขึ้นมาที่ประมาณ 60–70% จะช่วยเพิ่มค่า Water Drop ขึ้นมาอยู่ในช่วง 50–75 วินาทีได้อย่างเหมาะสม'
         },
 
         // --- MD / CD DIRECTION DRAWING SCENARIOS ---
@@ -1711,37 +1656,37 @@
           type: 'mdcd',
           grade: 'KI (ตัวอย่าง)',
           chemical: 'ทดสอบทิศทาง MD / CD',
-          title: 'ขีดเส้นแสดงทิศทาง Machine Direction (MD)',
-          desc: 'ม้วนกระดาษกำลังคลี่วิ่งไปทางขวา จงลากเส้นระบุทิศทาง Machine Direction (MD)',
+          title: 'ขีดเส้นแสดงทิศทาง Machine Direction (MD) จากม้วนกระดาษ',
+          desc: 'ม้วนกระดาษ KI กำลังคลี่แผ่นกระดาษวิ่งไปทางขวา (ตามลูกศรแนวการวิ่งของเครื่องจักร) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Machine Direction (MD)',
           diagramType: 'reel-horizontal',
           targetAxis: 'horizontal',
           targetName: 'Machine Direction (MD)',
-          cue: 'สังเกตลูกศรแนวการวิ่งของเครื่องจักร (แนวนอน)',
-          explanation: 'Machine Direction (MD) คือทิศทางขนานกับแนวการวิ่งของแผ่นกระดาษออกจากม้วน (แนวนอน ซ้าย ↔ ขวา)'
+          cue: 'สังเกตม้วนกระดาษด้านซ้ายและลูกศรแนวการวิ่งของเครื่องจักร (แนวนอน)',
+          explanation: 'Machine Direction (MD) คือทิศทางขนานกับแนวการวิ่งของแผ่นกระดาษออกจากม้วน (ในภาพคือแนวนอน ซ้าย ↔ ขวา)'
         },
         {
           type: 'mdcd',
           grade: 'KI (ตัวอย่าง)',
           chemical: 'ทดสอบทิศทาง MD / CD',
-          title: 'ขีดเส้นแสดงทิศทาง Cross Direction (CD)',
-          desc: 'แผ่นกระดาษวิ่งในแนวนอน (ซ้าย → ขวา) จงลากเส้นระบุทิศทาง Cross Direction (CD)',
+          title: 'ขีดเส้นแสดงทิศทาง Cross Direction (CD) บนแผ่นกระดาษ',
+          desc: 'แผ่นกระดาษกำลังวิ่งผ่านเครื่องจักรในแนวนอน (ซ้าย → ขวา) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Cross Direction (CD)',
           diagramType: 'web-horizontal',
           targetAxis: 'vertical',
           targetName: 'Cross Direction (CD)',
-          cue: 'CD จะตั้งฉาก 90° กับแนวการวิ่งของเครื่องจักรเสมอ',
-          explanation: 'เมื่อเครื่องจักรวิ่งในแนวนอน ทิศทาง Cross Direction (CD) คือแนวตั้งฉาก 90° (แนวตั้ง บน ↔ ล่าง)'
+          cue: 'Cross Direction (CD) จะตั้งฉาก 90° กับแนวการวิ่งของเครื่องจักรเสมอ',
+          explanation: 'เมื่อเครื่องจักรวิ่งในแนวนอน ทิศทาง Cross Direction (CD) คือแนวขวางความกว้างหน้ากระดาษ ซึ่งตั้งฉาก 90° (แนวตั้ง บน ↔ ล่าง)'
         },
         {
           type: 'mdcd',
           grade: 'KI / กระดาษลอน (ตัวอย่าง)',
           chemical: 'ทดสอบทิศทาง MD / CD',
-          title: 'ขีดเส้นทิศทาง MD เมื่อแผ่นวิ่งแนวตั้ง',
-          desc: 'แผ่นกระดาษเคลื่อนที่ผ่านลูกกลิ้งขึ้นด้านบน จงลากเส้นระบุทิศทาง MD',
+          title: 'ขีดเส้นแสดงทิศทาง Machine Direction (MD) เมื่อแผ่นวิ่งแนวตั้ง',
+          desc: 'แผ่นกระดาษกำลังเคลื่อนที่ผ่านลูกกลิ้งขึ้นด้านบน (แนวตั้ง ล่าง → บน) จงคลิกลากเส้นบนแผ่นกระดาษเพื่อระบุทิศทาง Machine Direction (MD)',
           diagramType: 'web-vertical',
           targetAxis: 'vertical',
           targetName: 'Machine Direction (MD)',
-          cue: 'สังเกตลูกศรการเคลื่อนที่ของแผ่นกระดาษ (แนวตั้ง)',
-          explanation: 'Machine Direction (MD) ตามแนวการเคลื่อนที่ของแผ่นกระดาษเสมอ เมื่อแผ่นวิ่งขึ้นด้านบน MD จึงเป็นแนวตั้ง'
+          cue: 'สังเกตทิศทางลูกกลิ้งและลูกศรการเคลื่อนที่ของแผ่นกระดาษ (แนวตั้ง)',
+          explanation: 'Machine Direction (MD) จะตามแนวการเคลื่อนที่ของแผ่นกระดาษบนเครื่องจักรเสมอ เมื่อแผ่นวิ่งขึ้นด้านบน MD จึงอยู่ในแนวตั้ง (บน ↔ ล่าง)'
         },
 
         // --- RING CRUSH TEST (CD) CUTTING SCENARIOS ---
@@ -1749,34 +1694,34 @@
           type: 'rct',
           grade: 'KI / กระดาษคราฟท์ (ตัวอย่าง)',
           chemical: 'Ring Crush Test (CD)',
-          title: 'ตัดตัวอย่าง Ring Crush (CD) — ลายเส้นใยแนวนอน',
-          desc: 'สังเกตลายเส้นใย (MD) บนกระดาษ แล้ววางมีดตัดขนาด 12.7 × 152.4 มม. เพื่อวัดแรงกดด้าน CD',
+          title: 'ตัดตัวอย่าง Ring Crush Test (CD) — แผ่นกระดาษลายเส้นใยแนวนอน',
+          desc: 'สังเกตลายเส้นใย (Fiber Grain) บนแผ่นกระดาษตัวอย่างซึ่งเรียงตัวตามแนว MD จงวางและตัดแถบตัวอย่างขนาด 12.7 × 152.4 มม. ให้ถูกต้องเพื่อทดสอบการรับแรงกดด้าน CD',
           grainAxis: 'horizontal',
           initialCutterAxis: 'vertical',
           expectedAxis: 'horizontal',
-          explanation: 'ตามมาตรฐาน TAPPI T 822 / ISO 12192 การวัด Ring Crush ด้าน CD ต้องตัดด้านยาว (152.4 มม.) ขนานกับแนวเส้นใย MD (แนวนอน)'
+          explanation: 'ตามมาตรฐาน TAPPI T 822 / ISO 12192 การทดสอบ Ring Crush ด้าน CD ต้องตัดด้านยาว (152.4 มม.) ให้ "ขนานกับแนวเส้นใย MD" (แนวนอน) เพื่อที่เมื่อม้วนเป็นวงแหวนแล้ว แนวรับแรงกดจากด้านบนลงล่าง (12.7 มม.) จะเป็นด้าน CD'
         },
         {
           type: 'rct',
           grade: 'KI / กระดาษลอน (ตัวอย่าง)',
           chemical: 'Ring Crush Test (CD)',
-          title: 'ตัดตัวอย่าง Ring Crush (CD) — ลายเส้นใยแนวตั้ง',
-          desc: 'แผ่นกระดาษมีลายเส้นใย (MD) เรียงตัวแนวตั้ง จงหมุนมีดตัดให้ถูกต้องสำหรับวัดด้าน CD',
+          title: 'ตัดตัวอย่าง Ring Crush Test (CD) — แผ่นกระดาษลายเส้นใยแนวตั้ง',
+          desc: 'แผ่นกระดาษถูกวางหมุนมาในทิศทางที่ลายเส้นใย (MD) เรียงตัวในแนวตั้ง (บน ↔ ล่าง) จงหมุนมีดตัดเพื่อตัดแถบตัวอย่างขนาด 12.7 × 152.4 มม. สำหรับวัดค่า Ring Crush ด้าน CD',
           grainAxis: 'vertical',
           initialCutterAxis: 'horizontal',
           expectedAxis: 'vertical',
-          explanation: 'เมื่อลายเส้นใย (MD) อยู่ในแนวตั้ง ต้องวางมีดตัดด้านยาว (152.4 มม.) ในแนวตั้งขนานกับ MD เพื่อให้ด้าน CD รับแรงกดแนวดิ่ง'
+          explanation: 'เมื่อลายเส้นใย (MD) อยู่ในแนวตั้ง การตัดแถบตัวอย่างเพื่อวัดแรงกดด้าน CD ต้องวางมีดตัดด้านยาว (152.4 มม.) ในแนวตั้งขนานกับเส้นใย MD เพื่อให้แนวตั้งฉาก (CD) รับแรงกดในแนวดิ่ง'
         },
         {
           type: 'rct',
           grade: 'KI หนา (ตัวอย่าง)',
           chemical: 'Ring Crush Test (CD)',
-          title: 'ทบทวนการตัดตัวอย่าง Ring Crush (CD)',
-          desc: 'สังเกตแนวเส้นใยบนแผ่นกระดาษ แล้ววางมีดตัดในแนวที่จะได้ค่า Ring Crush ด้าน CD',
+          title: 'ทบทวนการตัดตัวอย่าง Ring Crush (CD) — ระวังสับสนกับ MD',
+          desc: 'สังเกตทิศทางลายเส้นใยบนแผ่นกระดาษอย่างละเอียด แล้วเลือกวางมีดตัดในแนวที่จะทำให้ได้ค่า Ring Crush ด้าน CD (ความต้านทานแรงกดวงแหวนแนวขวางเครื่อง)',
           grainAxis: 'horizontal',
           initialCutterAxis: 'vertical',
           expectedAxis: 'horizontal',
-          explanation: 'ต้องการวัด Ring Crush ด้าน CD → ตัดแถบยาว (152.4 มม.) ขนานกับ MD เพราะแรงกดกระทำตั้งฉากกับความยาวแถบ'
+          explanation: 'จำง่ายๆ: ต้องการวัด Ring Crush ด้าน CD → ให้ตัดแถบยาว (152.4 มม.) ขนานกับ MD เพราะแรงกดในเครื่องจะกระทำตั้งฉากกับความยาวแถบ (แนวสูง 12.7 มม.)'
         },
 
         // --- STOCK & CONVEYER INSPECTION SCENARIOS ---
@@ -1784,8 +1729,8 @@
           type: 'stock',
           grade: 'KI-125 (ตัวอย่าง)',
           chemical: 'ตรวจ Stock ม้วนกระดาษ',
-          title: 'ตรวจข้อมูล Stock จาก Conveyer — น้ำหนักสลับม้วน',
-          desc: 'เทียบขนาดม้วนจริงและน้ำหนักบนสายพาน แล้วแจ้งแก้ไขข้อมูลที่ส่งมาจาก Conveyer ให้ถูกต้อง',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — น้ำหนักม้วนใหญ่/เล็กสลับกัน',
+          desc: 'สายพาน Conveyer ส่งข้อมูลม้วนกระดาษ 2 ม้วนเข้ามาเพื่อบันทึก Stock โปรดตรวจเทียบขนาดม้วนจริงและน้ำหนักชั่งบนสายพาน หากพบความผิดปกติให้แจ้งเตือนและแก้ไขให้ถูกต้องก่อนบันทึก',
           allowSwap: true,
           actualRolls: [
             { id: 'RL-2041', label: 'ม้วนใหญ่', visualSize: 'large', size: 1600, weight: 1850 },
@@ -1795,14 +1740,14 @@
             { id: 'RL-2041', label: 'ม้วนใหญ่', size: 1600, weight: 620 },
             { id: 'RL-2042', label: 'ม้วนเล็ก', size: 1200, weight: 1850 }
           ],
-          explanation: 'ม้วนใหญ่ (RL-2041) หนักจริง 1,850 กก. ส่วนม้วนเล็ก (RL-2042) หนัก 620 กก. ต้องแจ้งเตือนและสลับน้ำหนักให้ตรงก่อนบันทึก Stock'
+          explanation: 'ม้วนใหญ่ (RL-2041, หน้ากว้าง 1,600 มม.) มีน้ำหนักจริง 1,850 กก. ส่วนม้วนเล็ก (RL-2042, หน้ากว้าง 1,200 มม.) หนัก 620 กก. ข้อมูลจาก Conveyer สลับน้ำหนักกัน จึงต้องแจ้งแก้ไขและสลับน้ำหนักให้ตรงก่อนบันทึก Stock'
         },
         {
           type: 'stock',
           grade: 'KI-150 (ตัวอย่าง)',
           chemical: 'ตรวจ Stock ม้วนกระดาษ',
-          title: 'ตรวจข้อมูล Stock — Size หน้ากว้างไม่ตรงกับม้วนจริง',
-          desc: 'เทียบค่า Size หน้ากว้างจริงบนสายพานกับข้อมูลที่ระบบส่งมา แล้วแจ้งแก้ไขให้ตรงก่อนบันทึก',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — Size หน้ากว้างไม่ตรงกับม้วนจริง',
+          desc: 'ระบบ Conveyer ส่งข้อมูลม้วน RL-3088 เข้ามาบันทึก Stock แต่เซ็นเซอร์วัดหน้ากว้างจริงบนสายพานได้ค่าไม่ตรงกัน จงตรวจสอบและแก้ไขข้อมูล Size ให้ถูกต้องก่อนบันทึก',
           allowSwap: false,
           actualRolls: [
             { id: 'RL-3088', label: 'ม้วนกลาง', visualSize: 'medium', size: 1400, weight: 1250 }
@@ -1810,14 +1755,14 @@
           conveyerRolls: [
             { id: 'RL-3088', label: 'ม้วนกลาง', size: 1800, weight: 1250 }
           ],
-          explanation: 'หน้ากว้างจริงของม้วน RL-3088 คือ 1,400 มม. (ไม่ใช่ 1,800 มม.) ต้องแจ้งเตือนและแก้ไข Size ให้ตรงก่อนบันทึก Stock'
+          explanation: 'หน้ากว้างจริงที่วัดได้จากม้วน RL-3088 บนสายพานคือ 1,400 มม. แต่ระบบ Conveyer ส่งมาเป็น 1,800 มม. ต้องแจ้งเตือน Size ไม่ตรงและแก้เป็น 1,400 มม. ก่อนบันทึก Stock'
         },
         {
           type: 'stock',
           grade: 'KI-185 (ตัวอย่าง)',
           chemical: 'ตรวจ Stock ม้วนกระดาษ',
-          title: 'ตรวจข้อมูล Stock — ข้อมูลจาก Conveyer ส่งมาผิดม้วน',
-          desc: 'ม้วนจริงบนสายพานคือ Tag RL-5011 จงแจ้งแก้ไขรหัสม้วน Size และน้ำหนักให้ตรงก่อนบันทึก',
+          title: 'ตรวจสอบข้อมูล Stock จากสายพาน Conveyer — ข้อมูลส่งมาผิดม้วน',
+          desc: 'ม้วนกระดาษจริงบนสายพานเป็นม้วนใหญ่ (ป้าย Tag: RL-5011) แต่ระบบ Conveyer กลับส่งข้อมูลของม้วนเล็ก (RL-5012) เข้ามาแทน จงแจ้งแก้ไขข้อมูลให้ตรงกับม้วนจริงทั้งหมดก่อนบันทึก',
           allowSwap: false,
           actualRolls: [
             { id: 'RL-5011', label: 'ม้วนใหญ่', visualSize: 'large', size: 1600, weight: 1720 }
@@ -1825,7 +1770,7 @@
           conveyerRolls: [
             { id: 'RL-5012', label: 'ม้วนบนสายพาน', size: 900, weight: 480 }
           ],
-          explanation: 'ม้วนจริงบนสายพานคือ Tag RL-5011 (1,600 มม., 1,720 กก.) ต้องแก้ไขข้อมูลให้ตรงกับป้ายจริงทั้งหมดก่อนบันทึก Stock'
+          explanation: 'ม้วนจริงบนสายพานคือ Tag RL-5011 (หน้ากว้าง 1,600 มม., น้ำหนัก 1,720 กก.) การบันทึกข้อมูล RL-5012 (900 มม., 480 กก.) เข้า Stock จะทำให้ยอดคงคลังผิดพลาดทั้งรหัสม้วน ขนาด และน้ำหนัก'
         }
       ];
 
@@ -1963,7 +1908,7 @@
         }
       }
 
-      // Cute Paper Mascot ("น้องกระดาษ QC")
+      // Cute Paper Mascot ("น้องกระดาษ")
       function setMascot(containerId, mood, message) {
         const el = document.getElementById(containerId);
         if (!el) return;
@@ -1989,11 +1934,15 @@
 
         const svg =
           '<svg width="46" height="46" viewBox="0 0 50 50" aria-hidden="true">' +
+            // Cute arms
             '<path d="M9 28 Q4 24 6 20" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
             '<path d="M41 28 Q46 24 44 20" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+            // Paper body with folded corner
             '<path d="M12 10 L32 10 L39 17 L39 42 Q39 44 37 44 L13 44 Q11 44 11 42 L11 12 Q11 10 12 10 Z" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>' +
             '<path d="M32 10 L32 17 L39 17 Z" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round"/>' +
+            // Tiny QC cap
             '<path d="M16 10 Q25 2 34 10 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>' +
+            // Rosy cheeks
             '<circle cx="15.5" cy="27.5" r="2.3" fill="#fda4af" opacity="0.8"/>' +
             '<circle cx="34.5" cy="27.5" r="2.3" fill="#fda4af" opacity="0.8"/>' +
             eyes + mouth + deco +
@@ -2054,9 +2003,9 @@
         const sc = activeScenarios[pumpState.index];
         const chem = sc ? sc.chemical : 'สารเคมี';
         if (pumpState.convention === 'iwaki') {
-          conventionHintEl.textContent = 'IWAKI AX: ตามเข็ม ↻ ลด % (ลด' + chem + ') | ทวนเข็ม ↺ เพิ่ม %';
+          conventionHintEl.textContent = 'รุ่น IWAKI AX: ตามเข็ม ↻ = ลด % ช่วงชัก (ลด' + chem + ') | ทวนเข็ม ↺ = เพิ่ม % (เพิ่ม' + chem + ')';
         } else {
-          conventionHintEl.textContent = 'หน้าปัด 0→100%: ตามเข็ม ↻ เพิ่ม % (เพิ่ม' + chem + ') | ทวนเข็ม ↺ ลด %';
+          conventionHintEl.textContent = 'หน้าปัด 0→100%: ตามเข็ม ↻ = เพิ่ม % ช่วงชัก (เพิ่ม' + chem + ') | ทวนเข็ม ↺ = ลด % (ลด' + chem + ')';
         }
       }
 
@@ -2114,19 +2063,24 @@
         }
 
         if (sc.diagramType === 'reel-horizontal') {
+          // Paper sheet extending right from reel
           el('rect', { x: 85, y: 55, width: 320, height: 190, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
+          // Reel on left
           el('rect', { x: 35, y: 48, width: 52, height: 204, rx: 22, fill: '#e2e8f0', stroke: '#64748b', 'stroke-width': 2.5 });
           el('ellipse', { cx: 61, cy: 150, rx: 14, ry: 34, fill: '#94a3b8' });
           el('text', { x: 61, y: 274, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: '#475569' }).textContent = 'ม้วนกระดาษ';
+          // Machine web flow arrows
           el('line', { x1: 120, y1: 32, x2: 340, y2: 32, stroke: '#64748b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': 'url(#arrow-flow)' });
           el('text', { x: 230, y: 22, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }).textContent = 'ทิศทางการวิ่งของเครื่องจักร (Web Flow →)';
         } else if (sc.diagramType === 'web-horizontal') {
+          // Rollers left & right
           el('rect', { x: 40, y: 55, width: 360, height: 190, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
           el('rect', { x: 28, y: 45, width: 22, height: 210, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
           el('rect', { x: 390, y: 45, width: 22, height: 210, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
           el('line', { x1: 110, y1: 30, x2: 330, y2: 30, stroke: '#64748b', 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': 'url(#arrow-flow)' });
           el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }).textContent = 'ทิศทางการวิ่งของเครื่องจักร (→)';
         } else {
+          // web-vertical: paper moving upward between top & bottom rollers
           el('rect', { x: 95, y: 38, width: 250, height: 224, rx: 4, fill: '#fefce8', stroke: '#ca8a04', 'stroke-width': 2 });
           el('rect', { x: 80, y: 24, width: 280, height: 20, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
           el('rect', { x: 80, y: 256, width: 280, height: 20, rx: 8, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 });
@@ -2134,6 +2088,7 @@
           el('text', { x: 46, y: 242, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#475569' }).textContent = 'แผ่นวิ่งขึ้น ↑';
         }
 
+        // Reference answer line (hidden until confirm)
         if (sc.targetAxis === 'horizontal') {
           el('line', { x1: 140, y1: 150, x2: 330, y2: 150, stroke: '#059669', 'stroke-width': 4, 'stroke-dasharray': '8 5', 'marker-end': 'url(#arrow-ref)' }, mdcdRefLayer);
           el('text', { x: 235, y: 138, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#059669' }, mdcdRefLayer).textContent = 'แนวที่ถูกต้อง: ' + sc.targetName;
@@ -2155,7 +2110,7 @@
         const dy = Math.abs(mdcdLine.y2 - mdcdLine.y1);
         const len = Math.hypot(dx, dy);
         if (len < 30) return { valid: false, len: len, axis: 'short', label: 'เส้นสั้นเกินไป' };
-        const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+        const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI); // 0 = horizontal, 90 = vertical
         if (angleDeg <= 25) return { valid: true, len: len, axis: 'horizontal', label: 'แนวนอน (Horizontal)' };
         if (angleDeg >= 65) return { valid: true, len: len, axis: 'vertical', label: 'แนวตั้ง (Vertical)' };
         return { valid: true, len: len, axis: 'diagonal', label: 'แนวเฉียง (' + Math.round(angleDeg) + '°)' };
@@ -2175,8 +2130,10 @@
           return node;
         }
 
+        // Kraft paper sheet
         el('rect', { x: 45, y: 28, width: 350, height: 244, rx: 6, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 2.5 });
 
+        // Realistic fiber grain lines (subtle strokes showing fiber alignment)
         if (sc.grainAxis === 'horizontal') {
           for (let y = 42; y <= 260; y += 11) {
             const offset = (y % 22 === 0) ? 14 : 0;
@@ -2185,6 +2142,7 @@
               stroke: '#c9a873', 'stroke-width': 1.4, 'stroke-dasharray': '18 8 10 6', opacity: '0.85'
             });
           }
+          el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' }).textContent = 'สังเกตลายเส้นใยบนแผ่นกระดาษ (คลิกบนแผ่นกระดาษเพื่อหมุนมีดตัด)';
         } else {
           for (let x = 60; x <= 380; x += 12) {
             const offset = (x % 24 === 0) ? 12 : 0;
@@ -2193,15 +2151,16 @@
               stroke: '#c9a873', 'stroke-width': 1.4, 'stroke-dasharray': '18 8 10 6', opacity: '0.85'
             });
           }
+          el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' }).textContent = 'สังเกตลายเส้นใยบนแผ่นกระดาษ (คลิกบนแผ่นกระดาษเพื่อหมุนมีดตัด)';
         }
-        el('text', { x: 220, y: 20, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' }).textContent = 'ลายเส้นใยบนแผ่นกระดาษ (แตะเพื่อหมุนมีดตัด)';
 
+        // Reference correct cut overlay (hidden until confirm)
         if (sc.expectedAxis === 'horizontal') {
           el('rect', { x: 100, y: 136, width: 240, height: 28, rx: 3, fill: 'rgba(5, 150, 105, 0.16)', stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, rctRefLayer);
-          el('text', { x: 220, y: 128, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้อง (ยาว 152.4 มม. ขนาน MD)';
+          el('text', { x: 220, y: 128, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้องสำหรับทดสอบ CD (ยาว 152.4 มม. ขนาน MD)';
         } else {
           el('rect', { x: 206, y: 45, width: 28, height: 210, rx: 3, fill: 'rgba(5, 150, 105, 0.16)', stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, rctRefLayer);
-          el('text', { x: 220, y: 286, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้อง (ยาว 152.4 มม. ขนาน MD)';
+          el('text', { x: 220, y: 286, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#059669' }, rctRefLayer).textContent = 'แนวตัดที่ถูกต้องสำหรับทดสอบ CD (ยาว 152.4 มม. ขนาน MD)';
         }
 
         rctCutterAxis = sc.initialCutterAxis;
@@ -2221,14 +2180,14 @@
 
         if (rctCutterAxis === 'horizontal') {
           el('rect', { x: 100, y: 136, width: 240, height: 28, rx: 3, fill: 'rgba(79, 70, 229, 0.18)', stroke: '#4f46e5', 'stroke-width': 3 });
-          el('text', { x: 220, y: 154, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#312e81' }).textContent = 'มีดตัด 152.4 × 12.7 มม. (แนวนอน)';
+          el('text', { x: 220, y: 154, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#312e81' }).textContent = 'มีดตัดตัวอย่าง 152.4 × 12.7 มม. (แนวนอน)';
           rctOrientStatus.textContent = 'แนวนอน (Horizontal)';
         } else {
           el('rect', { x: 206, y: 45, width: 28, height: 210, rx: 3, fill: 'rgba(79, 70, 229, 0.18)', stroke: '#4f46e5', 'stroke-width': 3 });
           el('text', {
             x: 220, y: 150, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#312e81',
             transform: 'rotate(-90 220 150)'
-          }).textContent = 'มีดตัด 152.4 × 12.7 มม. (แนวตั้ง)';
+          }).textContent = 'มีดตัดตัวอย่าง 152.4 × 12.7 มม. (แนวตั้ง)';
           rctOrientStatus.textContent = 'แนวตั้ง (Vertical)';
         }
       }
@@ -2245,9 +2204,12 @@
           return node;
         }
 
+        // Base holder
         el('rect', { x: 45, y: 88, width: 130, height: 14, rx: 3, fill: '#94a3b8' });
+        // Rolled paper ring
         el('rect', { x: 70, y: 46, width: 80, height: 42, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 2 });
         el('ellipse', { cx: 110, cy: 46, rx: 40, ry: 9, fill: '#fefce8', stroke: '#b48a4e', 'stroke-width': 2 });
+        // Compression arrow from top
         el('line', { x1: 110, y1: 6, x2: 110, y2: 34, stroke: isCorrect ? '#059669' : '#e11d48', 'stroke-width': 3.5 });
         el('polygon', { points: '104,28 116,28 110,37', fill: isCorrect ? '#059669' : '#e11d48' });
         el('text', { x: 110, y: 115, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700', fill: isCorrect ? '#059669' : '#e11d48' })
@@ -2269,31 +2231,35 @@
           return node;
         }
 
-        el('rect', { x: 20, y: 194, width: 400, height: 22, rx: 11, fill: '#475569' });
+        // Conveyer belt base
+        el('rect', { x: 20, y: 204, width: 400, height: 22, rx: 11, fill: '#475569' });
         for (let rx = 40; rx <= 400; rx += 40) {
-          el('circle', { cx: rx, cy: 205, r: 6, fill: '#94a3b8' });
+          el('circle', { cx: rx, cy: 215, r: 6, fill: '#94a3b8' });
         }
-        el('text', { x: 220, y: 238, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' })
-          .textContent = 'สายพาน Conveyer & ตาชั่งจริง (→)';
+        el('text', { x: 220, y: 248, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#64748b' })
+          .textContent = 'สายพานลำเลียง Conveyer & ตาชั่งจริง (→)';
 
         const rolls = sc.actualRolls;
         rolls.forEach((roll, idx) => {
           const cx = rolls.length === 2 ? (idx === 0 ? 125 : 315) : 220;
-          const r = roll.visualSize === 'large' ? 54 : (roll.visualSize === 'medium' ? 42 : 30);
-          const cy = 194 - r;
+          const r = roll.visualSize === 'large' ? 56 : (roll.visualSize === 'medium' ? 44 : 32);
+          const cy = 204 - r;
 
+          // Paper roll end-view
           el('circle', { cx: cx, cy: cy, r: r, fill: '#f5e6c8', stroke: '#b48a4e', 'stroke-width': 3 });
           el('circle', { cx: cx, cy: cy, r: Math.round(r * 0.65), fill: 'none', stroke: '#d6b783', 'stroke-width': 1.2, 'stroke-dasharray': '6 4' });
-          el('circle', { cx: cx, cy: cy, r: 9, fill: '#64748b' });
+          el('circle', { cx: cx, cy: cy, r: 10, fill: '#64748b' });
 
-          const tagY = cy - r - 46;
-          el('rect', { x: cx - 72, y: Math.max(6, tagY), width: 144, height: 40, rx: 6, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 });
-          el('text', { x: cx, y: Math.max(6, tagY) + 15, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#0f172a' })
+          // Physical Tag & Scale Readout above roll
+          const tagY = cy - r - 48;
+          el('rect', { x: cx - 72, y: Math.max(8, tagY), width: 144, height: 42, rx: 6, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 });
+          el('text', { x: cx, y: Math.max(8, tagY) + 16, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#0f172a' })
             .textContent = 'Tag: ' + roll.id + ' (' + roll.label + ')';
-          el('text', { x: cx, y: Math.max(6, tagY) + 32, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600', fill: '#059669' })
+          el('text', { x: cx, y: Math.max(8, tagY) + 33, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600', fill: '#059669' })
             .textContent = 'Size: ' + roll.size + ' มม. | ' + roll.weight + ' กก.';
         });
 
+        // Build editable Conveyer Stock form cards
         sc.conveyerRolls.forEach((cRoll, idx) => {
           const card = document.createElement('div');
           card.className = 'stock-roll-card';
@@ -2305,14 +2271,17 @@
           const row = document.createElement('div');
           row.className = 'stock-fields-row';
 
+          // Roll ID input
           const fId = document.createElement('div');
           fId.className = 'stock-field-mini';
-          fId.innerHTML = '<label>รหัส Tag</label><input type="text" class="input stock-id-inp" data-idx="' + idx + '" value="' + cRoll.id + '">';
+          fId.innerHTML = '<label>รหัสม้วน (Tag)</label><input type="text" class="input stock-id-inp" data-idx="' + idx + '" value="' + cRoll.id + '">';
 
+          // Size input
           const fSize = document.createElement('div');
           fSize.className = 'stock-field-mini';
-          fSize.innerHTML = '<label>Size (มม.)</label><input type="number" class="input stock-size-inp" data-idx="' + idx + '" value="' + cRoll.size + '">';
+          fSize.innerHTML = '<label>Size หน้ากว้าง (มม.)</label><input type="number" class="input stock-size-inp" data-idx="' + idx + '" value="' + cRoll.size + '">';
 
+          // Weight input
           const fWeight = document.createElement('div');
           fWeight.className = 'stock-field-mini';
           fWeight.innerHTML = '<label>น้ำหนัก (กก.)</label><input type="number" class="input stock-weight-inp" data-idx="' + idx + '" value="' + cRoll.weight + '">';
@@ -2347,7 +2316,7 @@
         document.getElementById('pump-hud-score').textContent = pumpState.score.toLocaleString('th-TH');
         document.getElementById('pump-hud-streak').textContent = '🔥 ' + pumpState.streak;
 
-        document.getElementById('pump-grade-badge').textContent = 'เกรด: ' + sc.grade;
+        document.getElementById('pump-grade-badge').textContent = 'เกรดกระดาษ: ' + sc.grade;
         document.getElementById('pump-chem-badge').textContent = (sc.type === 'mdcd' || sc.type === 'rct' || sc.type === 'stock') ? sc.chemical : ('ปั๊มจ่าย: ' + sc.chemical);
         document.getElementById('pump-scenario-title').textContent = (pumpState.index + 1) + '. ' + sc.title;
         document.getElementById('pump-scenario-desc').textContent = sc.desc;
@@ -2355,7 +2324,7 @@
 
         pumpConfirmBtn.classList.remove('hidden');
         pumpNextBtn.classList.add('hidden');
-        pumpNextBtn.textContent = pumpState.index === activeScenarios.length - 1 ? 'ดูผลสรุป' : 'ข้อถัดไป';
+        pumpNextBtn.textContent = pumpState.index === activeScenarios.length - 1 ? 'ดูผลสรุป' : 'สถานการณ์ถัดไป';
 
         if (sc.type === 'mdcd') {
           pumpSimGrid.classList.add('hidden');
@@ -2394,6 +2363,7 @@
           return;
         }
 
+        // Pump scenario
         mdcdGrid.classList.add('hidden');
         rctGrid.classList.add('hidden');
         stockGrid.classList.add('hidden');
@@ -2437,9 +2407,9 @@
         if (!pumpState.lastTurnDir) {
           dialDirValEl.textContent = 'ยังไม่หมุน';
         } else if (pumpState.lastTurnDir === 'cw') {
-          dialDirValEl.textContent = 'ตามเข็ม ↻';
+          dialDirValEl.textContent = 'ตามเข็มนาฬิกา ↻';
         } else {
-          dialDirValEl.textContent = 'ทวนเข็ม ↺';
+          dialDirValEl.textContent = 'ทวนเข็มนาฬิกา ↺';
         }
 
         const sc = activeScenarios[pumpState.index];
@@ -2477,6 +2447,7 @@
       document.getElementById('dial-cw-btn').addEventListener('click', () => rotateDial('cw', 5));
       document.getElementById('dial-ccw-btn').addEventListener('click', () => rotateDial('ccw', 5));
 
+      // Pointer drag rotation on SVG dial
       (function setupDialDrag() {
         let dragging = false;
         let lastAngle = 0;
@@ -2528,6 +2499,7 @@
         updatePumpDialUI();
       });
 
+      // Pointer drag line drawing on MD / CD SVG
       (function setupMdcdDraw() {
         let drawing = false;
 
@@ -2862,6 +2834,7 @@
         const total = activeScenarios.length;
         const accuracy = total > 0 ? Math.round((pumpState.correctCount / total) * 100) : 0;
 
+        // Save attempt for individual analytics
         if (currentUser) {
           const catStats = {};
           pumpState.history.forEach(item => {
@@ -2870,7 +2843,7 @@
             catStats[t].total += 1;
             if (item.isCorrect) catStats[t].correct += 1;
           });
-          const attemptData = {
+          attempts.unshift({
             id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             empId: currentUser.empId,
             name: currentUser.name,
@@ -2883,10 +2856,8 @@
             maxStreak: pumpState.maxStreak,
             catStats: catStats,
             history: pumpState.history.slice()
-          };
-          attempts.unshift(attemptData);
+          });
           saveAttempts();
-          sendScoreToGoogleSheets(attemptData);
         }
 
         document.getElementById('result-score').textContent = pumpState.score.toLocaleString('th-TH') + ' คะแนน';
@@ -3002,43 +2973,18 @@
       const analyticsDetailList = document.getElementById('analytics-detail-list');
       const analyticsClearBtn = document.getElementById('analytics-clear-btn');
       const analyticsClearConfirmBtn = document.getElementById('analytics-clear-confirm-btn');
-      const gsheetUrlInput = document.getElementById('gsheet-url-input');
-      const gsheetStatusBadge = document.getElementById('gsheet-status-badge');
-
-      function updateGsheetStatusUI() {
-        const url = getGoogleScriptUrl();
-        gsheetUrlInput.value = url;
-        if (url && url.indexOf('http') === 0) {
-          gsheetStatusBadge.className = 'badge badge-success';
-          gsheetStatusBadge.textContent = 'เชื่อมต่อ Google Sheets แล้ว ✓';
-        } else {
-          gsheetStatusBadge.className = 'badge badge-sample';
-          gsheetStatusBadge.textContent = 'ยังไม่ระบุ URL (เก็บเฉพาะในเครื่อง)';
-        }
-      }
-
-      document.getElementById('gsheet-save-btn').addEventListener('click', () => {
-        const val = gsheetUrlInput.value.trim();
-        try {
-          if (val) {
-            localStorage.setItem(GSHEET_URL_KEY, val);
-          } else {
-            localStorage.removeItem(GSHEET_URL_KEY);
-          }
-        } catch (e) {}
-        updateGsheetStatusUI();
-      });
 
       function openAnalytics() {
         analyticsClearConfirmBtn.classList.add('hidden');
         analyticsClearBtn.classList.remove('hidden');
         analyticsDetailPanel.classList.add('hidden');
-        updateGsheetStatusUI();
         renderAnalytics();
         showView('analytics');
+        syncFromSheet().then(renderAnalytics);
       }
 
       function renderAnalytics() {
+        // Populate employee filter
         const prevFilter = analyticsEmpFilter.value;
         const empMap = {};
         attempts.forEach(a => {
@@ -3061,6 +3007,7 @@
         const filterEmp = analyticsEmpFilter.value;
         const filteredAttempts = filterEmp === 'all' ? attempts : attempts.filter(a => a.empId === filterEmp);
 
+        // Compute KPIs
         const uniqueEmpCount = Object.keys(empMap).length;
         const totalRuns = filteredAttempts.length;
         let totalCorrect = 0;
@@ -3095,13 +3042,14 @@
           '<div class="kpi-card"><div class="kpi-val">' + uniqueEmpCount + ' คน</div><div class="kpi-lbl">พนักงานที่เข้าทดสอบ</div></div>' +
           '<div class="kpi-card"><div class="kpi-val">' + totalRuns + ' ครั้ง</div><div class="kpi-lbl">จำนวนครั้งที่บันทึกผล</div></div>' +
           '<div class="kpi-card"><div class="kpi-val">' + overallAcc + '%</div><div class="kpi-lbl">ความแม่นยำเฉลี่ยรวม</div></div>' +
-          '<div class="kpi-card"><div class="kpi-val" style="font-size: 1rem;">' + weakestCat + '</div><div class="kpi-lbl">หมวดที่ควรทบทวนเพิ่มเติม</div></div>';
+          '<div class="kpi-card"><div class="kpi-val" style="font-size: 1.05rem;">' + weakestCat + '</div><div class="kpi-lbl">หมวดที่ควรทบทวนเพิ่มเติม</div></div>';
 
         if (filteredAttempts.length === 0) {
           analyticsTableWrap.innerHTML = '<div class="empty-state">ยังไม่มีข้อมูลการทำแบบทดสอบ — ลงชื่อเข้าใช้และเล่นเกมเพื่อเริ่มบันทึกและวิเคราะห์ผลรายบุคคล</div>';
           return;
         }
 
+        // Group attempts by employee for summary rows
         const grouped = {};
         filteredAttempts.forEach(a => {
           if (!grouped[a.empId]) {
@@ -3141,7 +3089,7 @@
           const tr = document.createElement('tr');
 
           const tdEmp = document.createElement('td');
-          tdEmp.innerHTML = '<strong>' + g.name + '</strong><br><span style="color:var(--muted);font-size:0.78rem;">' + g.empId + ' • ' + g.shift + '</span>';
+          tdEmp.innerHTML = '<strong>' + g.name + '</strong><br><span style="color:var(--muted);font-size:0.8rem;">' + g.empId + ' • ' + g.shift + '</span>';
 
           const tdRuns = document.createElement('td');
           tdRuns.textContent = g.runs + ' ครั้ง';
@@ -3190,7 +3138,7 @@
       function showAttemptDetail(attempt) {
         analyticsDetailPanel.classList.remove('hidden');
         const dateStr = new Date(attempt.timestamp).toLocaleString('th-TH');
-        analyticsDetailTitle.textContent = 'คำตอบล่าสุด: ' + attempt.name + ' (' + attempt.empId + ') — ' + dateStr;
+        analyticsDetailTitle.textContent = 'รายละเอียดคำตอบล่าสุด: ' + attempt.name + ' (' + attempt.empId + ') — ' + dateStr;
         analyticsDetailList.innerHTML = '';
 
         attempt.history.forEach((item, idx) => {
@@ -3253,6 +3201,7 @@
       function openRanking() {
         renderRanking();
         showView('ranking');
+        syncFromSheet().then(renderRanking);
       }
 
       function renderRanking() {
@@ -3262,6 +3211,7 @@
           return;
         }
 
+        // Aggregate best score, average accuracy, max streak, and runs per employee
         const byEmp = {};
         attempts.forEach(a => {
           if (!byEmp[a.empId]) {
@@ -3293,6 +3243,7 @@
           return b.maxStreak - a.maxStreak;
         });
 
+        // Top 3 Podium
         const medals = ['🥇', '🥈', '🥉'];
         ranked.slice(0, 3).forEach((entry, idx) => {
           const card = document.createElement('div');
@@ -3307,7 +3258,7 @@
           nameEl.textContent = entry.name;
 
           const subEl = document.createElement('div');
-          subEl.style.fontSize = '0.78rem';
+          subEl.style.fontSize = '0.8rem';
           subEl.style.color = 'var(--muted)';
           subEl.textContent = entry.empId + ' • ' + entry.shift;
 
@@ -3316,7 +3267,7 @@
           scoreEl.textContent = entry.bestScore.toLocaleString('th-TH') + ' คะแนน';
 
           const accEl = document.createElement('div');
-          accEl.style.fontSize = '0.78rem';
+          accEl.style.fontSize = '0.8rem';
           accEl.style.color = 'var(--muted)';
           accEl.textContent = 'แม่นยำเฉลี่ย ' + entry.avgAccuracy + '%';
 
@@ -3328,11 +3279,12 @@
           rankingPodium.appendChild(card);
         });
 
+        // Full Ranking Table
         const wrap = document.createElement('div');
         wrap.className = 'table-wrap';
         const table = document.createElement('table');
         table.className = 'analytics-table';
-        table.innerHTML = '<thead><tr><th>อันดับ</th><th>พนักงาน</th><th style="text-align:right;">คะแนนสูงสุด</th><th style="text-align:right;">แม่นยำเฉลี่ย</th><th style="text-align:right;">Streak</th><th style="text-align:right;">ครั้ง</th></tr></thead>';
+        table.innerHTML = '<thead><tr><th>อันดับ</th><th>พนักงาน</th><th style="text-align:right;">คะแนนสูงสุด</th><th style="text-align:right;">ความแม่นยำเฉลี่ย</th><th style="text-align:right;">Streak สูงสุด</th><th style="text-align:right;">จำนวนครั้ง</th></tr></thead>';
         const tbody = document.createElement('tbody');
 
         ranked.forEach((entry, idx) => {
@@ -3346,8 +3298,8 @@
 
           const tdEmp = document.createElement('td');
           tdEmp.innerHTML = '<strong>' + entry.name + '</strong>' +
-            (isMe ? ' <span class="badge badge-brand" style="font-size:0.68rem;padding:2px 6px;">คุณ</span>' : '') +
-            '<br><span style="color:var(--muted);font-size:0.78rem;">' + entry.empId + ' • ' + entry.shift + '</span>';
+            (isMe ? ' <span class="badge badge-brand" style="font-size:0.7rem;padding:2px 7px;">คุณ</span>' : '') +
+            '<br><span style="color:var(--muted);font-size:0.8rem;">' + entry.empId + ' • ' + entry.shift + '</span>';
 
           const tdScore = document.createElement('td');
           tdScore.style.textAlign = 'right';
@@ -3393,7 +3345,7 @@
       document.getElementById('result-home-btn').addEventListener('click', () => showView('start'));
 
       // ==========================================
-      // BOTTOM NAV & LINE SHARE MODAL
+      // MOBILE BOTTOM NAV & LINE SHARE MODAL
       // ==========================================
       const shareModal = document.getElementById('share-modal');
       const shareUrlInput = document.getElementById('share-url-input');
@@ -3430,7 +3382,7 @@
       document.getElementById('share-copy-btn').addEventListener('click', () => {
         let rawUrl = shareUrlInput.value.trim();
         if (!rawUrl || rawUrl.indexOf('http') !== 0) {
-          shareUrlError.textContent = 'กรุณาวางลิงก์เว็บแอปที่ขึ้นต้นด้วย https://';
+          shareUrlError.textContent = 'กรุณาวางลิงก์เว็บแอปที่ขึ้นต้นด้วย https:// (จากปุ่ม Publish ด้านบน หรือลิงก์ Google Apps Script)';
           shareUrlError.classList.remove('hidden');
           shareCopyStatus.classList.add('hidden');
           return;
@@ -3458,6 +3410,7 @@
       });
 
       document.getElementById('result-share-btn').addEventListener('click', () => openShareModal(true));
+
       document.getElementById('mnav-home-btn').addEventListener('click', () => showView(currentUser ? 'start' : 'login'));
       document.getElementById('mnav-ranking-btn').addEventListener('click', openRanking);
       document.getElementById('mnav-analytics-btn').addEventListener('click', openAnalytics);
